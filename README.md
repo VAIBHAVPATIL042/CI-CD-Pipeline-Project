@@ -1,6 +1,6 @@
-# CICD Pipeline Predictor
+# CI/CD Pipeline Predictor
 
-An AI-powered tool that automatically classifies DevOps pipeline code into different categories using machine learning. This project helps DevOps engineers understand and organize their CICD pipeline components.
+An AI-powered tool that automatically classifies DevOps pipeline code into different categories using machine learning. This project helps DevOps engineers understand and organize their CI/CD pipeline components.
 
 ## 🚀 Features
 
@@ -41,7 +41,7 @@ An AI-powered tool that automatically classifies DevOps pipeline code into diffe
 ### ML Model
 - **TF-IDF Vectorizer** - Text feature extraction
 - **Logistic Regression** - Classification algorithm
-- **80+ Training Samples** - Real DevOps pipeline examples
+- **80+ Training Samples** - Real CI/CD pipeline examples
 
 ## 📦 Installation
 
@@ -111,7 +111,7 @@ npm run dev
 1. **Access the Application**: Open http://localhost:5174 in your browser
 2. **Create Account**: Sign up with your email and password
 3. **Login**: Access the prediction dashboard
-4. **Classify Code**: Enter your CICD pipeline code snippet
+4. **Classify Code**: Enter your CI/CD pipeline code snippet
 5. **Get Results**: View the predicted category with confidence score
 
 ### Example Code Snippets to Test

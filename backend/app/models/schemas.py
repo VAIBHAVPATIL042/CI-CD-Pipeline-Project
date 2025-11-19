@@ -61,6 +61,11 @@ class User(MongoBaseModel):
     verified: bool = False
     created_at: datetime = Field(default_factory=datetime.utcnow)
     updated_at: datetime = Field(default_factory=datetime.utcnow)
+    
+    @property
+    def id(self) -> str:
+        """Get string representation of user ID"""
+        return str(self.id) if hasattr(self, 'id') and self.id else "unknown"
 
 
 # Prediction Models
@@ -82,6 +87,29 @@ class Prediction(MongoBaseModel):
     confidence: float
     processing_time: float
     timestamp: datetime = Field(default_factory=datetime.utcnow)
+
+
+# CI/CD Prediction Models
+class CICDPrediction(MongoBaseModel):
+    user_id: PyObjectId
+    filename: str
+    yaml_content: str
+    status: str  # "Success" or "Failure"
+    confidence: float
+    important_features: List[dict]
+    extracted_features: dict
+    prediction_proba: dict
+    timestamp: datetime = Field(default_factory=datetime.utcnow)
+    model_info: Optional[dict] = None
+
+
+class PredictionHistory(BaseModel):
+    id: str
+    filename: str
+    status: str
+    confidence: float
+    timestamp: datetime
+    important_features: List[dict]
 
 
 # Dataset Models

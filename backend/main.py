@@ -10,6 +10,7 @@ from app.api.auth import router as auth_router
 from app.api.users import router as users_router
 from app.api.ml import router as ml_router
 from app.api.notifications import router as notifications_router
+from app.api.predictions import router as predictions_router
 
 
 @asynccontextmanager
@@ -25,8 +26,8 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="CICD Pipeline Predictor API",
-    description="AI-powered CICD pipeline code classification system for DevOps automation",
+    title="CI/CD Pipeline Predictor API",
+    description="AI-powered CI/CD pipeline code classification system for DevOps automation",
     version="2.0.0",
     docs_url="/api/docs",
     redoc_url="/api/redoc",
@@ -52,13 +53,14 @@ app.add_middleware(
 app.include_router(auth_router, prefix="/auth", tags=["Authentication"])
 app.include_router(users_router, prefix="/user", tags=["Users"])
 app.include_router(ml_router, prefix="/ml", tags=["Machine Learning"])
+app.include_router(predictions_router, prefix="/api", tags=["Predictions"])
 app.include_router(notifications_router, prefix="/notifications", tags=["Notifications"])
 
 
 @app.get("/")
 async def root():
     return {
-        "message": "CICD Pipeline Predictor API",
+        "message": "CI/CD Pipeline Predictor API",
         "version": "2.0.0",
         "docs": "/api/docs",
         "status": "active",
@@ -68,7 +70,7 @@ async def root():
 
 @app.get("/health")
 async def health_check():
-    return {"status": "healthy", "version": "2.0.0", "service": "CICD Pipeline Predictor"}
+    return {"status": "healthy", "version": "2.0.0", "service": "CI/CD Pipeline Predictor"}
 
 
 @app.get("/debug/ml")

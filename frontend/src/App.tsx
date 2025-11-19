@@ -5,7 +5,9 @@ import Home from './pages/Home';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
 import About from './pages/About';
-import Prediction from './pages/Prediction';
+import Prediction from './pages/NewPrediction';
+import History from './pages/NewHistory';
+import Notifications from './pages/Notifications';
 
 // Protected Route wrapper
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
@@ -56,8 +58,8 @@ function AppContent() {
         {/* Temporary placeholder routes */}
         <Route path="/prediction" element={<ProtectedRoute><Prediction /></ProtectedRoute>} />
         <Route path="/upload" element={<ProtectedRoute><div className="pt-20 p-8 text-center text-purple-400 text-2xl">Upload Page - Coming Soon!</div></ProtectedRoute>} />
-        <Route path="/history" element={<ProtectedRoute><div className="pt-20 p-8 text-center text-green-400 text-2xl">History Page - Coming Soon!</div></ProtectedRoute>} />
-        <Route path="/notifications" element={<ProtectedRoute><div className="pt-20 p-8 text-center text-pink-400 text-2xl">Notifications Page - Coming Soon!</div></ProtectedRoute>} />
+        <Route path="/history" element={<ProtectedRoute><History /></ProtectedRoute>} />
+        <Route path="/notifications" element={<ProtectedRoute><Notifications /></ProtectedRoute>} />
         <Route path="/about" element={<About />} />
         <Route path="/profile" element={<ProtectedRoute><div className="pt-20 p-8 text-center text-indigo-400 text-2xl">Profile Page - Coming Soon!</div></ProtectedRoute>} />
         

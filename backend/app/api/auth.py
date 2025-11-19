@@ -57,31 +57,43 @@ async def signup(
     background_tasks: BackgroundTasks
 ):
     """Register a new user"""
-    db = await get_database()
-    
-    # Check if user already exists
-    existing_user = await db.users.find_one({"email": user_data.email})
-    if existing_user:
+    try:
+        db = await get_database()
+        
+        # Check if user already exists
+        existing_user = await db.users.find_one({"email": user_data.email})
+        if existing_user:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Email already registered"
+            )
+        
+        # Create new user
+        hashed_password = get_password_hash(user_data.password)
+        now = datetime.utcnow()
+        
+        user_dict = {
+            "name": user_data.name,
+            "email": user_data.email,
+            "password_hash": hashed_password,
+            "verified": False,
+            "created_at": now,
+            "updated_at": now
+        }
+        
+        result = await db.users.insert_one(user_dict)
+        user_dict["_id"] = result.inserted_id
+        
+    except Exception as e:
+        # Log the specific error for debugging
+        import logging
+        logger = logging.getLogger(__name__)
+        logger.error(f"Signup error: {str(e)}")
+        
         raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Email already registered"
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Failed to create account. Please try again. Error: {str(e)}"
         )
-    
-    # Create new user
-    hashed_password = get_password_hash(user_data.password)
-    now = datetime.utcnow()
-    
-    user_dict = {
-        "name": user_data.name,
-        "email": user_data.email,
-        "password_hash": hashed_password,
-        "verified": False,
-        "created_at": now,
-        "updated_at": now
-    }
-    
-    result = await db.users.insert_one(user_dict)
-    user_dict["_id"] = result.inserted_id
     
     # Create access token
     access_token_expires = timedelta(minutes=30)
@@ -124,21 +136,36 @@ async def login(
     background_tasks: BackgroundTasks
 ):
     """Login user"""
-    db = await get_database()
-    
-    # Find user
-    user = await db.users.find_one({"email": user_credentials.email})
-    if not user:
+    try:
+        db = await get_database()
+        
+        # Find user
+        user = await db.users.find_one({"email": user_credentials.email})
+        if not user:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Incorrect email or password"
+            )
+        
+        # Verify password
+        if not verify_password(user_credentials.password, user["password_hash"]):
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Incorrect email or password"
+            )
+            
+    except HTTPException:
+        # Re-raise HTTP exceptions (like auth failures)
+        raise
+    except Exception as e:
+        # Log database errors for debugging
+        import logging
+        logger = logging.getLogger(__name__)
+        logger.error(f"Login error: {str(e)}")
+        
         raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Incorrect email or password"
-        )
-    
-    # Verify password
-    if not verify_password(user_credentials.password, user["password_hash"]):
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Incorrect email or password"
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Login failed. Please try again. Error: {str(e)}"
         )
     
     # Create access token

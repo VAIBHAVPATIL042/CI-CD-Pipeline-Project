@@ -33,67 +33,43 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900/20 to-slate-900 flex items-center justify-center p-4 relative overflow-hidden">
-      {/* Animated Background Elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        <motion.div
-          className="absolute top-1/4 left-1/4 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl"
-          animate={{
-            scale: [1, 1.2, 1],
-            opacity: [0.3, 0.6, 0.3],
-          }}
-          transition={{
-            duration: 4,
-            repeat: Infinity,
-          }}
-        />
-        <motion.div
-          className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl"
-          animate={{
-            scale: [1.2, 1, 1.2],
-            opacity: [0.4, 0.7, 0.4],
-          }}
-          transition={{
-            duration: 5,
-            repeat: Infinity,
-          }}
-        />
-      </div>
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 flex items-center justify-center p-4">
+      {/* Clean Background Pattern */}
+      <div className="absolute inset-0 bg-pattern opacity-20"></div>
 
-      <div className="w-full max-w-md relative z-10">
+      <div className="w-full max-w-lg relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 50, scale: 0.9 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.8, ease: 'easeOut' }}
         >
-          <Card className="glass-card border-cyan-500/30 shadow-2xl shadow-cyan-500/20">
-            <CardHeader className="text-center pb-8">
+          <Card className="bg-white shadow-xl border-0 rounded-2xl overflow-hidden">
+            <CardHeader className="text-center pb-6 bg-gradient-to-r from-blue-600 to-indigo-600 text-white">
               <motion.div
-                className="flex items-center justify-center mb-6"
-                whileHover={{ scale: 1.1, rotate: 360 }}
-                transition={{ duration: 0.8 }}
+                className="flex items-center justify-center mb-4"
+                whileHover={{ scale: 1.05 }}
+                transition={{ duration: 0.3 }}
               >
-                <div className="relative">
-                  <LogIn className="h-12 w-12 text-cyan-400" />
-                  <div className="absolute inset-0 bg-cyan-400/30 blur-xl rounded-full"></div>
+                <div className="bg-white/20 p-3 rounded-full">
+                  <LogIn className="h-8 w-8 text-white" />
                 </div>
               </motion.div>
               
-              <CardTitle className="text-3xl font-bold text-neon-cyan mb-2">
+              <CardTitle className="text-2xl font-bold mb-2">
                 Welcome Back
               </CardTitle>
-              <CardDescription className="text-gray-300 text-lg">
-                Sign in to your account to continue your AI journey
+              <CardDescription className="text-blue-100">
+                Sign in to your account to continue your CI/CD journey
               </CardDescription>
             </CardHeader>
 
-            <CardContent>
+            <CardContent className="p-8">
               <form onSubmit={handleSubmit} className="space-y-6">
                 {error && (
                   <motion.div
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
-                    className="p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 text-sm"
+                    className="p-4 rounded-lg bg-red-50 border border-red-200 text-red-600 text-sm"
                   >
                     {error}
                   </motion.div>
@@ -106,13 +82,13 @@ const Login = () => {
                     transition={{ delay: 0.2 }}
                     className="relative"
                   >
-                    <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+                    <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-slate-400" />
                     <Input
                       type="email"
                       placeholder="Enter your email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="pl-12 h-12 text-white placeholder-gray-400"
+                      className="input-clean pl-12 h-12"
                       required
                     />
                   </motion.div>
@@ -123,19 +99,19 @@ const Login = () => {
                     transition={{ delay: 0.3 }}
                     className="relative"
                   >
-                    <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+                    <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-slate-400" />
                     <Input
                       type={showPassword ? 'text' : 'password'}
                       placeholder="Enter your password"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      className="pl-12 pr-12 h-12 text-white placeholder-gray-400"
+                      className="input-clean pl-12 pr-12 h-12"
                       required
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-cyan-400 transition-colors"
+                      className="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-blue-600 transition-colors focus:outline-none"
                     >
                       {showPassword ? (
                         <EyeOff className="h-5 w-5" />
@@ -155,15 +131,15 @@ const Login = () => {
                   <label className="flex items-center space-x-2 cursor-pointer group">
                     <input
                       type="checkbox"
-                      className="w-4 h-4 rounded border-gray-600 bg-transparent text-cyan-400 focus:ring-cyan-400 focus:ring-offset-0"
+                      className="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 focus:ring-offset-0"
                     />
-                    <span className="text-gray-300 group-hover:text-cyan-400 transition-colors">
+                    <span className="text-slate-600 group-hover:text-blue-600 transition-colors">
                       Remember me
                     </span>
                   </label>
                   <Link
                     to="/forgot-password"
-                    className="text-cyan-400 hover:text-cyan-300 transition-colors"
+                    className="text-blue-600 hover:text-blue-800 font-medium transition-colors"
                   >
                     Forgot password?
                   </Link>
@@ -176,8 +152,7 @@ const Login = () => {
                 >
                   <Button
                     type="submit"
-                    variant="neon"
-                    className="w-full h-12 text-lg font-semibold group"
+                    className="btn-primary w-full h-12 text-lg font-semibold group"
                     disabled={loading}
                   >
                     {loading ? (
@@ -200,10 +175,10 @@ const Login = () => {
                   transition={{ delay: 0.6 }}
                   className="text-center"
                 >
-                  <span className="text-gray-400">Don't have an account? </span>
+                  <span className="text-slate-600">Don't have an account? </span>
                   <Link
                     to="/signup"
-                    className="text-cyan-400 hover:text-cyan-300 font-semibold transition-colors"
+                    className="text-blue-600 hover:text-blue-800 font-semibold transition-colors"
                   >
                     Create one now
                   </Link>
@@ -217,7 +192,7 @@ const Login = () => {
                 >
                   <Link
                     to="/"
-                    className="text-gray-400 hover:text-cyan-400 transition-colors text-sm"
+                    className="text-slate-500 hover:text-blue-600 transition-colors text-sm"
                   >
                     ← Back to Home
                   </Link>
@@ -227,9 +202,6 @@ const Login = () => {
           </Card>
         </motion.div>
 
-        {/* Floating Elements */}
-        <div className="absolute -top-10 -left-10 w-20 h-20 bg-gradient-to-r from-cyan-400/20 to-purple-400/20 rounded-full blur-xl animate-pulse"></div>
-        <div className="absolute -bottom-10 -right-10 w-32 h-32 bg-gradient-to-r from-purple-400/20 to-pink-400/20 rounded-full blur-xl animate-pulse delay-1000"></div>
       </div>
     </div>
   );

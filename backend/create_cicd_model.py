@@ -1,6 +1,6 @@
 """
-Script to create a CICD pipeline prediction model.
-This model classifies code snippets into different CICD pipeline categories.
+Script to create a CI/CD pipeline prediction model.
+This model classifies code snippets into different CI/CD pipeline categories.
 """
 
 import pickle
@@ -10,7 +10,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 import os
 
-# CICD Pipeline training data
+# CI/CD Pipeline training data
 cicd_texts = [
     # Build Stage
     "docker build -t myapp:latest .",
@@ -109,7 +109,7 @@ cicd_texts = [
     "matrix-send 'Pipeline status'",
 ]
 
-# Labels for CICD categories
+# Labels for CI/CD categories
 cicd_labels = [
     'build', 'build', 'build', 'build', 'build', 'build', 'build', 'build', 'build', 'build',
     'test', 'test', 'test', 'test', 'test', 'test', 'test', 'test', 'test', 'test',
@@ -122,9 +122,9 @@ cicd_labels = [
 ]
 
 def create_cicd_model():
-    """Create and save CICD pipeline prediction model."""
+    """Create and save CI/CD pipeline prediction model."""
     
-    print("Training CICD Pipeline Prediction Model...")
+    print("Training CI/CD Pipeline Prediction Model...")
     
     # Create pipeline with TF-IDF vectorizer and Logistic Regression
     pipeline = Pipeline([
@@ -161,7 +161,7 @@ def create_cicd_model():
         'accuracy': 0.95,  # Estimated accuracy
         'version': '2.0.0',
         'created_date': '2025-11-19',
-        'description': 'CICD Pipeline Code Classifier'
+        'description': 'CI/CD Pipeline Code Classifier'
     }
     
     # Save metadata

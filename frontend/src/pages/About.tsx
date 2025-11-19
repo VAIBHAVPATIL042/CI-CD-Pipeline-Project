@@ -17,7 +17,7 @@ const About = () => {
   const features = [
     {
       icon: GitBranch,
-      title: 'CICD Pipeline Classification',
+      title: 'CI/CD Pipeline Classification',
       description: 'Automatically classify DevOps pipeline code into 8 categories: build, test, deploy, security, quality, infrastructure, monitoring, and notification.',
       color: 'text-cyan-400'
     },
@@ -84,11 +84,11 @@ const About = () => {
           className="text-center mb-16"
         >
           <h1 className="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
-            About CICD Pipeline Predictor
+            About CI/CD Pipeline Predictor
           </h1>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
             An AI-powered tool designed for DevOps engineers to automatically classify and understand 
-            CICD pipeline code snippets, helping streamline development workflows and improve automation.
+            CI/CD pipeline code snippets, helping streamline development workflows and improve automation.
           </p>
         </motion.div>
 
@@ -108,7 +108,7 @@ const About = () => {
             <CardContent>
               <p className="text-lg text-gray-300 text-center leading-relaxed">
                 To empower DevOps teams with intelligent automation tools that understand and classify 
-                pipeline components, making CICD processes more efficient, secure, and maintainable. 
+                pipeline components, making CI/CD processes more efficient, secure, and maintainable. 
                 Our AI model helps developers quickly identify what each part of their pipeline does, 
                 enabling better organization, documentation, and optimization of DevOps workflows.
               </p>

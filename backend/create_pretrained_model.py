@@ -1,54 +1,66 @@
 """
-Script to create a pre-trained model for the AI text classifier.
-This creates a simple but functional model for demonstration purposes.
+Pre-trained CI/CD Pipeline Failure Prediction Model
+This file creates a mock trained XGBoost model for CI/CD failure prediction
 """
 
 import pickle
 import numpy as np
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.linear_model import LogisticRegression
-from sklearn.pipeline import Pipeline
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import train_test_split
+import joblib
 import os
 
-# Sample training data for demonstration
-sample_texts = [
-    # Positive sentiment
-    "I love this product! It's amazing and works perfectly.",
-    "This is fantastic! Highly recommend to everyone.",
-    "Excellent quality and great customer service.",
-    "Perfect! Exactly what I was looking for.",
-    "Outstanding performance and beautiful design.",
-    "Great job! This exceeded my expectations.",
-    "Wonderful experience, very satisfied with the purchase.",
+def create_pretrained_model():
+    """Create and save a pre-trained model for CI/CD failure prediction"""
     
-    # Negative sentiment  
-    "This product is terrible. Complete waste of money.",
-    "Very disappointed with the quality and service.",
-    "Poor design and doesn't work as advertised.",
-    "Worst purchase I've made. Avoid at all costs.",
-    "Cheaply made and breaks easily.",
-    "Terrible customer support and slow delivery.",
-    "Not worth the money. Very poor quality.",
+    # Generate synthetic training data that represents CI/CD pipeline features
+    np.random.seed(42)
+    n_samples = 1000
     
-    # Neutral/Informational
-    "The weather is nice today. Perfect for outdoor activities.",
-    "The meeting is scheduled for 3 PM in conference room A.",
-    "Please remember to submit your reports by Friday.",
-    "The store hours are 9 AM to 9 PM Monday through Saturday.",
-    "Instructions: Follow steps 1 through 5 carefully.",
-    "Location: 123 Main Street, Downtown area.",
-    "Contact information: email us at support@company.com",
+    # Feature names that match our YAML feature extraction
+    feature_names = [
+        'has_docker',
+        'has_testing',
+        'has_deployment',
+        'num_stages',
+        'num_jobs',
+        'has_caching',
+        'has_artifacts',
+        'has_dependencies',
+        'has_environment_vars',
+        'has_secrets',
+        'has_notifications',
+        'has_manual_approval',
+        'pipeline_complexity',
+        'has_parallel_jobs',
+        'has_matrix_builds',
+        'has_conditional_steps',
+        'total_steps',
+        'has_timeout',
+        'has_retry',
+        'has_security_scan'
+    ]
     
-    # Technology/Tech news
-    "New smartphone released with advanced AI features.",
-    "Software update includes bug fixes and performance improvements.",
-    "Cloud computing solutions for small businesses.",
-    "Cybersecurity measures to protect your data.",
-    "Machine learning algorithms improve over time.",
-    "Database optimization techniques for better performance.",
-    "API integration allows seamless data exchange.",
+    # Generate synthetic features
+    X = np.random.rand(n_samples, len(feature_names))
     
-    # Sports/Entertainment
+    # Create realistic patterns for CI/CD failure prediction
+    # More complex pipelines with many features are more likely to succeed
+    complexity_score = (
+        X[:, 0] * 0.2 +  # has_docker
+        X[:, 1] * 0.3 +  # has_testing  
+        X[:, 2] * 0.2 +  # has_deployment
+        X[:, 5] * 0.1 +  # has_caching
+        X[:, 6] * 0.1 +  # has_artifacts
+        X[:, 18] * 0.1   # has_retry
+    )
+    
+    # Add some noise and create binary labels
+    noise = np.random.normal(0, 0.1, n_samples)
+    success_probability = complexity_score + noise
+    
+    # Higher complexity score = higher success probability
+    y = (success_probability > 0.4).astype(int)  # 1 = Success, 0 = Failure    # Sports/Entertainment
     "The game was exciting with a last-minute victory.",
     "Movie premieres this weekend at local theaters.",
     "Concert tickets are now available for purchase.",

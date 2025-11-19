@@ -4,7 +4,6 @@ import { motion } from 'framer-motion';
 import { 
   Home, 
   Brain, 
-  Upload, 
   History, 
   Bell, 
   Info, 
@@ -24,8 +23,7 @@ const Navbar = () => {
 
   const menuItems = [
     { name: 'Home', path: '/', icon: Home },
-    { name: 'Prediction', path: '/prediction', icon: Brain },
-    { name: 'Upload Dataset', path: '/upload', icon: Upload },
+    { name: 'Predict', path: '/prediction', icon: Brain },
     { name: 'History', path: '/history', icon: History },
     { name: 'Notifications', path: '/notifications', icon: Bell, hasNotification: true },
     { name: 'About', path: '/about', icon: Info },
@@ -44,7 +42,7 @@ const Navbar = () => {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.5 }}
-      className="fixed top-0 left-0 right-0 z-50 glass-card border-b border-white/20 backdrop-blur-xl"
+      className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-slate-200 shadow-sm"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
@@ -54,12 +52,11 @@ const Navbar = () => {
             className="flex items-center space-x-2"
           >
             <Link to="/" className="flex items-center space-x-2">
-              <div className="relative">
-                <Brain className="h-8 w-8 text-neon animate-pulse-glow" />
-                <div className="absolute inset-0 bg-cyan-400/20 rounded-full blur-xl"></div>
+              <div className="bg-blue-600 p-2 rounded-lg">
+                <Brain className="h-6 w-6 text-white" />
               </div>
-              <span className="text-xl font-bold text-neon-purple glitch" data-text="CICD Predictor">
-                CICD Predictor
+              <span className="text-xl font-bold text-slate-800">
+                CI/CD Predictor
               </span>
             </Link>
           </motion.div>
@@ -77,10 +74,10 @@ const Navbar = () => {
                     <Link
                       to={item.path}
                       className={`
-                        relative flex items-center space-x-1 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-300
+                        nav-link relative flex items-center space-x-1
                         ${isActivePath(item.path) 
-                          ? 'text-cyan-400 bg-cyan-400/10 shadow-neon' 
-                          : 'text-gray-300 hover:text-cyan-400 hover:bg-white/5'
+                          ? 'nav-link-active' 
+                          : ''
                         }
                       `}
                     >
@@ -89,12 +86,7 @@ const Navbar = () => {
                       {item.hasNotification && (
                         <div className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full animate-ping"></div>
                       )}
-                      {isActivePath(item.path) && (
-                        <motion.div
-                          layoutId="activeTab"
-                          className="absolute inset-0 bg-gradient-to-r from-cyan-400/20 to-purple-400/20 rounded-lg"
-                        />
-                      )}
+
                     </Link>
                   </motion.div>
                 ))}
@@ -103,10 +95,8 @@ const Navbar = () => {
                   whileTap={{ scale: 0.95 }}
                 >
                   <Button
-                    variant="neon"
-                    size="sm"
                     onClick={handleLogout}
-                    className="ml-4"
+                    className="btn-outline ml-4 h-8 px-3 text-sm"
                   >
                     <LogOut className="h-4 w-4 mr-1" />
                     Logout
@@ -115,16 +105,16 @@ const Navbar = () => {
               </>
             ) : (
               <div className="flex items-center space-x-4">
-                <Link to="/" className="text-gray-300 hover:text-cyan-400 transition-colors">
+                <Link to="/" className="nav-link">
                   Home
                 </Link>
-                <Link to="/about" className="text-gray-300 hover:text-cyan-400 transition-colors">
+                <Link to="/about" className="nav-link">
                   About
                 </Link>
-                <Button variant="outline" size="sm" onClick={() => navigate('/login')}>
+                <Button onClick={() => navigate('/login')} className="btn-secondary h-8 px-3 text-sm">
                   Login
                 </Button>
-                <Button variant="neon" size="sm" onClick={() => navigate('/signup')}>
+                <Button onClick={() => navigate('/signup')} className="btn-primary h-8 px-3 text-sm">
                   Sign Up
                 </Button>
               </div>
@@ -134,14 +124,13 @@ const Navbar = () => {
           {/* Mobile Menu Button */}
           <div className="md:hidden">
             <Button
-              variant="ghost"
-              size="sm"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="btn-secondary h-8 w-8 p-0"
             >
               {isMobileMenuOpen ? (
-                <X className="h-6 w-6 text-cyan-400" />
+                <X className="h-5 w-5 text-slate-600" />
               ) : (
-                <Menu className="h-6 w-6 text-cyan-400" />
+                <Menu className="h-5 w-5 text-slate-600" />
               )}
             </Button>
           </div>
@@ -162,11 +151,8 @@ const Navbar = () => {
                     key={item.name}
                     to={item.path}
                     className={`
-                      flex items-center space-x-3 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300
-                      ${isActivePath(item.path) 
-                        ? 'text-cyan-400 bg-cyan-400/10 shadow-neon' 
-                        : 'text-gray-300 hover:text-cyan-400 hover:bg-white/5'
-                      }
+                      nav-link flex items-center space-x-3 px-3 py-2 w-full
+                      ${isActivePath(item.path) ? 'nav-link-active' : ''}
                     `}
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
@@ -178,13 +164,11 @@ const Navbar = () => {
                   </Link>
                 ))}
                 <Button
-                  variant="neon"
-                  size="sm"
                   onClick={() => {
                     handleLogout();
                     setIsMobileMenuOpen(false);
                   }}
-                  className="w-full mt-4"
+                  className="btn-outline w-full mt-4"
                 >
                   <LogOut className="h-4 w-4 mr-2" />
                   Logout
@@ -194,19 +178,19 @@ const Navbar = () => {
               <div className="space-y-2">
                 <Link
                   to="/"
-                  className="block px-4 py-2 text-gray-300 hover:text-cyan-400 transition-colors"
+                  className="nav-link block px-3 py-2 w-full"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   Home
                 </Link>
                 <Link
                   to="/about"
-                  className="block px-4 py-2 text-gray-300 hover:text-cyan-400 transition-colors"
+                  className="nav-link block px-3 py-2 w-full"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   About
                 </Link>
-                <div className="flex space-x-2 px-4 pt-2">
+                <div className="flex space-x-2 px-3 pt-2">
                   <Button 
                     variant="outline" 
                     size="sm" 

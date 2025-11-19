@@ -5,7 +5,7 @@ import os
 
 class Settings(BaseSettings):
     # Application
-    APP_NAME: str = "CICD Pipeline Predictor"
+    APP_NAME: str = "CI/CD Pipeline Predictor"
     VERSION: str = "2.0.0"
     DEBUG: bool = True
     

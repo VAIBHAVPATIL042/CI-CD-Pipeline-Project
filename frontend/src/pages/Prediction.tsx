@@ -1,33 +1,43 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { 
-  Brain, 
-  Sparkles, 
-  Copy, 
-  Download, 
-  RefreshCw,
-  Zap,
-  BarChart3,
-  Clock
-} from 'lucide-react';
-import { Button } from '../components/ui/button';
-import { Input } from '../components/ui/input';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
-import api from '../lib/api';
+import { Upload, FileText, AlertCircle, CheckCircle, Clock, TrendingUp, Activity, Zap } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
+import { api } from '../lib/api';
 
 interface PredictionResult {
-  id: string;
-  prediction: string;
+  prediction_id: string;
+  filename: string;
+  status: 'Success' | 'Failure';
   confidence: number;
-  processing_time: number;
+  prediction_proba: {
+    success: number;
+    failure: number;
+  };
+  important_features: Array<{
+    name: string;
+    value: string;
+    impact: string;
+  }>;
+  extracted_features: {
+    has_docker: number;
+    has_testing: number;
+    has_deployment: number;
+    num_stages: number;
+    num_jobs: number;
+    pipeline_complexity: number;
+    total_steps: number;
+  };
+  recommendations: string[];
   timestamp: string;
-  all_probabilities?: Record<string, number>;
 }
 
-const Prediction = () => {
-  const [inputText, setInputText] = useState('');
-  const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<PredictionResult | null>(null);
+const Prediction: React.FC = () => {
+  const { token } = useAuth();
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [isUploading, setIsUploading] = useState(false);
+  const [prediction, setPrediction] = useState<PredictionResult | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [dragActive, setDragActive] = useState(false);
   const [error, setError] = useState('');
   const [predictionHistory, setPredictionHistory] = useState<PredictionResult[]>([]);
 

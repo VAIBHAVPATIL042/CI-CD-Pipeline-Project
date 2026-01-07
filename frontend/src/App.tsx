@@ -8,6 +8,7 @@ import About from './pages/About';
 import Prediction from './pages/NewPrediction';
 import History from './pages/NewHistory';
 import Notifications from './pages/Notifications';
+import Profile from './pages/Profile';
 
 // Protected Route wrapper
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
@@ -61,7 +62,7 @@ function AppContent() {
         <Route path="/history" element={<ProtectedRoute><History /></ProtectedRoute>} />
         <Route path="/notifications" element={<ProtectedRoute><Notifications /></ProtectedRoute>} />
         <Route path="/about" element={<About />} />
-        <Route path="/profile" element={<ProtectedRoute><div className="pt-20 p-8 text-center text-indigo-400 text-2xl">Profile Page - Coming Soon!</div></ProtectedRoute>} />
+        <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
         
         {/* Catch all route */}
         <Route path="*" element={<Navigate to="/" />} />

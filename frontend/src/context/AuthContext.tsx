@@ -45,7 +45,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const login = async (email: string, password: string) => {
     try {
-      const response = await api.post('/auth/login', { email, password });
+      const response = await api.post('/api/auth/login', { email, password });
       const { token: newToken, user: newUser } = response.data;
       
       setToken(newToken);
@@ -59,14 +59,23 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const signup = async (name: string, email: string, password: string) => {
     try {
-      const response = await api.post('/auth/signup', { name, email, password });
+      console.log('=== AuthContext signup called ===');
+      console.log('API Base URL:', import.meta.env.VITE_API_URL || 'http://localhost:8001');
+      console.log('Signup URL:', '/api/auth/signup');
+      console.log('Data:', { name, email, password: '***' });
+      
+      const response = await api.post('/api/auth/signup', { name, email, password });
+      console.log('Signup response:', response.data);
+      
       const { token: newToken, user: newUser } = response.data;
       
       setToken(newToken);
       setUser(newUser);
       localStorage.setItem('token', newToken);
       localStorage.setItem('user', JSON.stringify(newUser));
+      console.log('Signup successful, token saved');
     } catch (error) {
+      console.error('Signup API error:', error);
       throw error;
     }
   };

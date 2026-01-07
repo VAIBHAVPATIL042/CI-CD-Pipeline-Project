@@ -112,12 +112,12 @@ const History = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-8">
-        <div className="max-w-6xl mx-auto px-4">
+      <div className="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900 to-blue-900 pt-24 pb-12 px-4">
+        <div className="max-w-6xl mx-auto">
           <div className="flex items-center justify-center h-64">
             <div className="text-center">
-              <div className="w-16 h-16 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-              <p className="text-gray-600">Loading prediction history...</p>
+              <div className="w-16 h-16 border-4 border-cyan-400 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+              <p className="text-gray-300 text-lg">Loading prediction history...</p>
             </div>
           </div>
         </div>
@@ -126,19 +126,26 @@ const History = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-8">
-      <div className="max-w-6xl mx-auto px-4">
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900 to-blue-900 pt-24 pb-12 px-4">
+      <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-8"
         >
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">
-            Prediction History
-          </h1>
-          <p className="text-xl text-gray-600">
-            Review your past CI/CD pipeline predictions and insights
-          </p>
+          <div className="text-center mb-12">
+            <div className="flex items-center justify-center mb-6">
+              <div className="relative">
+                <Activity className="h-16 w-16 text-cyan-400 animate-pulse" />
+                <div className="absolute inset-0 bg-cyan-400/20 blur-xl rounded-full"></div>
+              </div>
+            </div>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent leading-tight px-4">
+              Prediction History
+            </h1>
+            <p className="text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto px-4">
+              Review your past CI/CD pipeline predictions and insights
+            </p>
+          </div>
         </motion.div>
 
         {/* Filters */}
@@ -146,8 +153,8 @@ const History = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="bg-white rounded-2xl shadow-xl p-6 mb-8"
         >
+          <div className="bg-gray-800/60 backdrop-blur-xl rounded-3xl shadow-2xl p-6 mb-8 border border-gray-700/50">
           <div className="flex flex-col md:flex-row gap-4">
             <div className="flex-1">
               <div className="relative">
@@ -157,16 +164,16 @@ const History = () => {
                   placeholder="Search by filename..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full pl-10 pr-4 py-3 bg-gray-700/50 border border-gray-600 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-all"
                 />
               </div>
             </div>
             <div className="flex items-center space-x-2">
-              <Filter className="h-5 w-5 text-gray-400" />
+              <Filter className="h-5 w-5 text-cyan-400" />
               <select
                 value={filterStatus}
                 onChange={(e) => setFilterStatus(e.target.value)}
-                className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-all"
               >
                 <option value="all">All Results</option>
                 <option value="success">Success Only</option>
@@ -174,6 +181,7 @@ const History = () => {
               </select>
             </div>
           </div>
+        </div>
         </motion.div>
 
         {/* History List */}
@@ -182,13 +190,13 @@ const History = () => {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="bg-white rounded-2xl shadow-xl p-12 text-center"
+              className="bg-gray-800/60 backdrop-blur-xl rounded-3xl shadow-2xl p-12 text-center border border-gray-700/50"
             >
               <FileText className="mx-auto h-16 w-16 text-gray-400 mb-4" />
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">
+              <h3 className="text-xl font-semibold text-white mb-2">
                 No predictions found
               </h3>
-              <p className="text-gray-600 mb-6">
+              <p className="text-gray-300 mb-6">
                 {searchTerm || filterStatus !== 'all' 
                   ? 'Try adjusting your search or filter criteria.' 
                   : 'Start by uploading a YAML file for prediction.'}
@@ -197,7 +205,7 @@ const History = () => {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => window.location.href = '/prediction'}
-                className="btn-primary"
+                className="px-6 py-3 bg-gradient-to-r from-cyan-500 to-purple-500 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-cyan-500/50 transition-all"
               >
                 Make First Prediction
               </motion.button>
@@ -209,29 +217,34 @@ const History = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.05 }}
-                className="bg-white rounded-2xl shadow-xl hover:shadow-2xl transition-shadow duration-300"
+                className="bg-gray-800/60 backdrop-blur-xl rounded-3xl shadow-2xl hover:shadow-cyan-500/20 transition-all duration-300 border border-gray-700/50 hover:border-cyan-500/30"
               >
                 <div className="p-6">
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="flex items-center space-x-3">
-                      <FileText className="h-6 w-6 text-gray-500" />
-                      <div>
-                        <h3 className="text-lg font-semibold text-gray-900">
+                  <div className="flex items-start justify-between mb-4 flex-wrap gap-4">
+                    <div className="flex items-start space-x-3 flex-1 min-w-0">
+                      <FileText className="h-6 w-6 text-cyan-400 flex-shrink-0 mt-1" />
+                      <div className="flex-1 min-w-0">
+                        <h3 className="text-lg font-semibold text-white break-all">
                           {item.filename}
                         </h3>
-                        <div className="flex items-center space-x-2 text-sm text-gray-500">
+                        <div className="flex items-center space-x-2 text-sm text-gray-400 mt-1">
                           <Calendar className="h-4 w-4" />
                           <span>{formatDate(item.timestamp)}</span>
                         </div>
                       </div>
                     </div>
-                    <div className="flex items-center space-x-4">
+                    <div className="flex items-center space-x-4 flex-shrink-0">
                       <div className="text-right">
-                        <div className={`flex items-center space-x-2 ${getStatusColor(item.status)}`}>
-                          {getStatusIcon(item.status)}
+                        <div className={`flex items-center space-x-2 ${
+                          item.status === 'Success' ? 'text-green-400' : 'text-red-400'
+                        }`}>
+                          {item.status === 'Success' ? 
+                            <CheckCircle className="h-5 w-5" /> : 
+                            <AlertCircle className="h-5 w-5" />
+                          }
                           <span className="font-semibold">{item.status}</span>
                         </div>
-                        <div className="text-sm text-gray-500 mt-1">
+                        <div className="text-sm text-gray-400 mt-1">
                           {(item.confidence * 100).toFixed(1)}% confidence
                         </div>
                       </div>
@@ -239,7 +252,7 @@ const History = () => {
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                         onClick={() => fetchPredictionDetails(item.id)}
-                        className="btn-secondary flex items-center space-x-2"
+                        className="px-4 py-2 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-400 rounded-lg font-semibold transition-all flex items-center space-x-2 border border-cyan-500/30"
                       >
                         <Eye className="h-4 w-4" />
                         <span>Details</span>
@@ -250,26 +263,26 @@ const History = () => {
                   {/* Features Preview */}
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-4 border-t border-gray-100">
                     <div className="text-center">
-                      <div className="text-sm text-gray-500">Docker</div>
-                      <div className="font-medium">
+                      <div className="text-gray-400">Docker</div>
+                      <div className="font-semibold text-white">
                         {item.extracted_features.has_docker ? '✓' : '✗'}
                       </div>
                     </div>
                     <div className="text-center">
-                      <div className="text-sm text-gray-500">Testing</div>
-                      <div className="font-medium">
+                      <div className="text-gray-400">Testing</div>
+                      <div className="font-semibold text-white">
                         {item.extracted_features.has_testing ? '✓' : '✗'}
                       </div>
                     </div>
                     <div className="text-center">
-                      <div className="text-sm text-gray-500">Stages</div>
-                      <div className="font-medium">
+                      <div className="text-gray-400">Stages</div>
+                      <div className="font-semibold text-white">
                         {item.extracted_features.num_stages}
                       </div>
                     </div>
                     <div className="text-center">
-                      <div className="text-sm text-gray-500">Complexity</div>
-                      <div className="font-medium">
+                      <div className="text-gray-400">Complexity</div>
+                      <div className="font-semibold text-white">
                         {item.extracted_features.pipeline_complexity.toFixed(1)}
                       </div>
                     </div>
@@ -285,47 +298,50 @@ const History = () => {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50"
+            className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50"
             onClick={() => setShowDetails(false)}
           >
             <motion.div
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto"
+              className="bg-gray-800 rounded-3xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto border border-gray-700"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="p-6">
                 <div className="flex justify-between items-center mb-6">
-                  <h2 className="text-2xl font-bold text-gray-900">
+                  <h2 className="text-2xl font-bold text-white">
                     Prediction Details
                   </h2>
                   <button
                     onClick={() => setShowDetails(false)}
-                    className="text-gray-400 hover:text-gray-600"
+                    className="text-gray-400 hover:text-white text-2xl w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-700 transition-all"
                   >
                     ✕
                   </button>
                 </div>
 
                 {/* Prediction Summary */}
-                <div className={`p-4 rounded-lg mb-6 ${
+                <div className={`p-4 rounded-xl mb-6 border ${
                   selectedPrediction.status === 'Success' 
-                    ? 'bg-green-50 border border-green-200' 
-                    : 'bg-red-50 border border-red-200'
+                    ? 'bg-green-500/20 border-green-500/50' 
+                    : 'bg-red-500/20 border-red-500/50'
                 }`}>
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between flex-wrap gap-4">
                     <div className="flex items-center space-x-3">
-                      {getStatusIcon(selectedPrediction.status)}
+                      {selectedPrediction.status === 'Success' ? 
+                        <CheckCircle className="h-6 w-6 text-green-400" /> : 
+                        <AlertCircle className="h-6 w-6 text-red-400" />
+                      }
                       <div>
-                        <h3 className="font-semibold text-gray-900">
+                        <h3 className="font-semibold text-white break-all">
                           {selectedPrediction.filename}
                         </h3>
-                        <p className="text-sm text-gray-600">
+                        <p className="text-sm text-gray-300">
                           Predicted: {selectedPrediction.status} ({(selectedPrediction.confidence * 100).toFixed(1)}% confidence)
                         </p>
                       </div>
                     </div>
-                    <div className="text-sm text-gray-500">
+                    <div className="text-sm text-gray-300">
                       {formatDate(selectedPrediction.timestamp)}
                     </div>
                   </div>
@@ -333,7 +349,7 @@ const History = () => {
 
                 {/* Probabilities */}
                 <div className="mb-6">
-                  <h3 className="text-lg font-semibold mb-4">Prediction Probabilities</h3>
+                  <h3 className="text-lg font-semibold text-white mb-4">Prediction Probabilities</h3>
                   <div className="space-y-2">
                     <div>
                       <div className="flex justify-between text-sm mb-1">

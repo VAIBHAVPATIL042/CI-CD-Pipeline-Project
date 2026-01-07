@@ -73,7 +73,7 @@ def create_welcome_email_html(name: str) -> str:
     <body>
         <div class="container">
             <div class="header">
-                <h1>🎉 Welcome to AI Text Classifier!</h1>
+                <h1>🎉 Welcome to CI/CD Pipeline Predictor!</h1>
             </div>
             <div class="content">
                 <h2>Hello {name}!</h2>
@@ -88,14 +88,14 @@ def create_welcome_email_html(name: str) -> str:
                 </ul>
                 
                 <p>Ready to get started? Click the button below to access your dashboard:</p>
-                <a href="http://localhost:3000/prediction" class="button">Start Classifying Text</a>
+                <a href="http://localhost:3000/prediction" class="button">Start Predicting Pipelines</a>
                 
                 <p>If you have any questions, feel free to reach out to our support team.</p>
                 
-                <p>Happy classifying!<br>The AI Text Classifier Team</p>
+                <p>Happy predicting!<br>The CI/CD Pipeline Predictor Team</p>
             </div>
             <div class="footer">
-                <p>© 2024 AI Text Classifier. All rights reserved.</p>
+                <p>© 2025 CI/CD Pipeline Predictor. All rights reserved.</p>
             </div>
         </div>
     </body>
@@ -129,15 +129,15 @@ def create_login_notification_html(name: str, login_time: str) -> str:
                 <div class="alert-box">
                     <p><strong>New login detected:</strong></p>
                     <p>📅 Time: {login_time}</p>
-                    <p>🌐 Service: AI Text Classifier</p>
+                    <p>🌐 Service: CI/CD Pipeline Predictor</p>
                 </div>
                 
                 <p>If this was you, you can safely ignore this email. If you didn't sign in, please contact our support team immediately.</p>
                 
-                <p>Stay secure!<br>The AI Text Classifier Team</p>
+                <p>Stay secure!<br>The CI/CD Pipeline Predictor Team</p>
             </div>
             <div class="footer">
-                <p>© 2024 AI Text Classifier. All rights reserved.</p>
+                <p>© 2025 CI/CD Pipeline Predictor. All rights reserved.</p>
             </div>
         </div>
     </body>
@@ -182,10 +182,10 @@ def create_training_complete_html(name: str, dataset_name: str, accuracy: float)
                 
                 <p>Your model is now ready to make predictions. You can start using it in the prediction dashboard.</p>
                 
-                <p>Happy predicting!<br>The AI Text Classifier Team</p>
+                <p>Happy predicting!<br>The CI/CD Pipeline Predictor Team</p>
             </div>
             <div class="footer">
-                <p>© 2024 AI Text Classifier. All rights reserved.</p>
+                <p>© 2025 CI/CD Pipeline Predictor. All rights reserved.</p>
             </div>
         </div>
     </body>

@@ -1,4 +1,4 @@
-# 🎉 CI/CD Text Classifier - Database Connectivity Issue Resolution
+# 🎉 CI/CD Pipeline Predictor - Database Connectivity Issue Resolution
 
 ## ✅ Issue Status: **RESOLVED**
 
@@ -97,6 +97,6 @@ If you want to use MongoDB Atlas later:
 
 ---
 
-## 🎊 **Your CI/CD Text Classifier application is now ready to use!**
+## 🎊 **Your CI/CD Pipeline Predictor application is now ready to use!**
 
 The database connectivity issue has been completely resolved. You can now create accounts and use all features of your application without any database-related problems. The fallback system ensures 100% availability even when MongoDB Atlas is not accessible.

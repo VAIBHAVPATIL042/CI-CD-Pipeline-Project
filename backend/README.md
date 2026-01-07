@@ -1,4 +1,4 @@
-# AI Text Classifier Backend
+# CI/CD Pipeline Failure Prediction Backend
 
 A powerful FastAPI-based backend for AI-powered text classification with machine learning capabilities.
 
@@ -58,7 +58,7 @@ Create a `.env` file with the following variables:
 
 ```env
 # Application
-APP_NAME=AI Text Classifier
+APP_NAME=CI/CD Pipeline Predictor
 DEBUG=True
 
 # Security

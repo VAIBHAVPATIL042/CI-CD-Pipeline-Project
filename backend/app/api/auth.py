@@ -57,12 +57,24 @@ async def signup(
     background_tasks: BackgroundTasks
 ):
     """Register a new user"""
+    print(f"\n{'='*50}")
+    print(f"SIGNUP REQUEST RECEIVED")
+    print(f"{'='*50}")
+    print(f"Name: {user_data.name}")
+    print(f"Email: {user_data.email}")
+    print(f"Password length: {len(user_data.password)}")
+    print(f"{'='*50}\n")
+    
     try:
-        db = await get_database()
+        db = get_database()
+        print(f"Database connection obtained: {type(db)}")
         
         # Check if user already exists
         existing_user = await db.users.find_one({"email": user_data.email})
+        print(f"Existing user check: {existing_user}")
+        
         if existing_user:
+            print("User already exists!")
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail="Email already registered"
@@ -81,18 +93,24 @@ async def signup(
             "updated_at": now
         }
         
+        print(f"Inserting user: {user_data.email}")
         result = await db.users.insert_one(user_dict)
+        print(f"User inserted with ID: {result.inserted_id}")
         user_dict["_id"] = result.inserted_id
         
+    except HTTPException:
+        raise
     except Exception as e:
         # Log the specific error for debugging
-        import logging
-        logger = logging.getLogger(__name__)
-        logger.error(f"Signup error: {str(e)}")
+        print(f"\n!!! SIGNUP ERROR !!!")
+        print(f"Error type: {type(e).__name__}")
+        print(f"Error message: {str(e)}")
+        import traceback
+        print(f"Traceback: {traceback.format_exc()}")
         
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Failed to create account. Please try again. Error: {str(e)}"
+            detail=f"Failed to create account: {str(e)}"
         )
     
     # Create access token
@@ -105,7 +123,7 @@ async def signup(
     background_tasks.add_task(
         send_email,
         to_email=user_data.email,
-        subject="Welcome to AI Text Classifier!",
+        subject="Welcome to CI/CD Pipeline Predictor!",
         content=f"Welcome {user_data.name}! Your account has been created successfully. Start exploring our AI-powered text classification features!"
     )
     
@@ -113,13 +131,13 @@ async def signup(
     background_tasks.add_task(
         create_notification,
         user_id=result.inserted_id,
-        title="Welcome to AI Text Classifier!",
+        title="Welcome to CI/CD Pipeline Predictor!",
         message="Your account has been created successfully. Start by uploading your first dataset!",
         notification_type="success"
     )
     
     return {
-        "access_token": access_token,
+        "token": access_token,
         "token_type": "bearer",
         "user": {
             "id": str(result.inserted_id),
@@ -137,7 +155,7 @@ async def login(
 ):
     """Login user"""
     try:
-        db = await get_database()
+        db = get_database()
         
         # Find user
         user = await db.users.find_one({"email": user_credentials.email})
@@ -178,7 +196,7 @@ async def login(
     background_tasks.add_task(
         send_email,
         to_email=user["email"],
-        subject="New Login to Your AI Text Classifier Account",
+        subject="New Login to Your CI/CD Pipeline Predictor Account",
         content=f"Hello {user['name']}, you have successfully logged into your account at {datetime.utcnow().strftime('%Y-%m-%d %H:%M:%S')} UTC."
     )
     
@@ -192,7 +210,7 @@ async def login(
     )
     
     return {
-        "access_token": access_token,
+        "token": access_token,
         "token_type": "bearer",
         "user": {
             "id": str(user["_id"]),

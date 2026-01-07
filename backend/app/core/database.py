@@ -17,41 +17,54 @@ mongodb = MongoDB()
 
 async def connect_to_mongo():
     """Create database connection"""
+    print(f"\n=== ATTEMPTING MONGODB CONNECTION ===")
+    print(f"MongoDB URL: {settings.MONGODB_URL[:50]}...")
+    print(f"Database Name: {settings.DATABASE_NAME}")
+    
     try:
-        # Create client with MongoDB Atlas optimized settings
+        # Create client with shorter timeouts to fail fast and use fallback
         mongodb.client = AsyncIOMotorClient(
             settings.MONGODB_URL,
-            serverSelectionTimeoutMS=30000,  # 30 seconds for Atlas connections
-            connectTimeoutMS=30000,  # 30 seconds
-            socketTimeoutMS=30000,   # 30 seconds
-            maxPoolSize=50,          # Increased pool size for Atlas
-            minPoolSize=5,           # Minimum connections
-            maxIdleTimeMS=30000,     # Connection idle timeout
-            retryWrites=True,        # Enable retry for write operations
-            retryReads=True,         # Enable retry for read operations
-            heartbeatFrequencyMS=10000,  # Heartbeat frequency
-            tlsAllowInvalidCertificates=False,  # Security for Atlas
-            # Additional Atlas-specific settings
-            compressors=['snappy', 'zlib'],  # Enable compression
-            zlibCompressionLevel=6
+            serverSelectionTimeoutMS=5000,   # Reduced to 5 seconds
+            connectTimeoutMS=5000,           # Reduced to 5 seconds
+            socketTimeoutMS=5000,            # Reduced to 5 seconds
+            maxPoolSize=10,                  # Reduced pool size
+            minPoolSize=0,                   # No minimum connections
+            maxIdleTimeMS=10000,             # Shorter idle timeout
+            retryWrites=False,               # Disable retries for faster fallback
+            retryReads=False,                # Disable retries for faster fallback
+            heartbeatFrequencyMS=30000,      # Less frequent heartbeats
+            tlsAllowInvalidCertificates=False,
+            # Disable compression to reduce overhead
+            compressors=[]
         )
         mongodb.database = mongodb.client[settings.DATABASE_NAME]
         
-        # Test the connection with more detailed logging
+        # Test the connection with timeout
+        print("Testing MongoDB connection...")
         server_info = await mongodb.client.admin.command('ping')
-        logger.info(f"Successfully connected to MongoDB Atlas: {server_info}")
-        logger.info(f"Database: {settings.DATABASE_NAME}")
+        print(f"✅ MongoDB Connected Successfully!")
+        print(f"Server Info: {server_info}")
+        print(f"Database type: {type(mongodb.database)}")
+        logger.info(f"✅ Connected to MongoDB: {server_info}")
         
         # Create indexes
         await create_indexes()
-        logger.info("Database indexes created successfully")
+        logger.info("📊 Database indexes created successfully")
         
     except Exception as e:
-        logger.error(f"Failed to connect to MongoDB Atlas: {e}")
-        logger.warning("MongoDB connection failed - this is normal for development/demo purposes.")
-        logger.info("Application will use in-memory fallback database for user management.")
-        logger.info("All core CI/CD prediction features remain fully functional.")
-        # Don't raise the exception - allow server to start without DB
+        print(f"\n❌ MongoDB Connection Failed!")
+        print(f"Error Type: {type(e).__name__}")
+        print(f"Error Message: {str(e)}")
+        print(f"🔄 Using fallback in-memory database")
+        logger.info(f"🔄 MongoDB unavailable ({type(e).__name__}), using fallback database")
+        logger.info("💡 This is normal for development/demo - all features work with fallback storage")
+        # Clean up any partial connection
+        if mongodb.client:
+            try:
+                mongodb.client.close()
+            except:
+                pass
         mongodb.client = None
         mongodb.database = None
 
@@ -63,7 +76,7 @@ async def close_mongo_connection():
         logger.info("Disconnected from MongoDB")
 
 
-async def get_database():
+def get_database():
     """Get database instance"""
     if mongodb.database is None:
         logger.warning("MongoDB not connected. Using fallback in-memory database.")
@@ -107,21 +120,25 @@ async def create_indexes():
 def get_sync_database():
     """Get synchronous database connection for ML operations"""
     try:
-        sync_client = MongoClient(settings.MONGODB_URL)
-        return sync_client[settings.DATABASE_NAME]
-    except Exception as e:
-        logger.warning(f"MongoDB sync connection failed: {e}")
-        return fallback_db
-
-
-def get_database():
-    """Synchronous version of get_database for backward compatibility"""
-    try:
-        sync_client = MongoClient(settings.MONGODB_URL, serverSelectionTimeoutMS=5000)
-        # Test connection
+        sync_client = MongoClient(
+            settings.MONGODB_URL,
+            serverSelectionTimeoutMS=3000,
+            connectTimeoutMS=3000,
+            socketTimeoutMS=3000,
+            retryWrites=False,
+            retryReads=False
+        )
+        # Quick ping test
         sync_client.admin.command('ping')
         return sync_client[settings.DATABASE_NAME]
     except Exception as e:
-        logger.warning(f"MongoDB sync connection failed: {e}")
-        logger.info("Using fallback in-memory database for demo purposes")
+        logger.info(f"MongoDB not available, using fallback: {type(e).__name__}")
         return sync_fallback_db
+
+
+def get_database():
+    """Get database instance - returns async Motor database"""
+    if mongodb.database is None:
+        logger.warning("MongoDB not connected. Using fallback in-memory database.")
+        return fallback_db
+    return mongodb.database

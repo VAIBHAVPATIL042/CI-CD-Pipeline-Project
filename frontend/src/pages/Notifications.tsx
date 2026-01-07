@@ -62,7 +62,7 @@ const Notifications = () => {
 
   const fetchNotifications = async () => {
     try {
-      const response = await api.get('/notifications');
+      const response = await api.get('/api/notifications');
       setNotifications(response.data.notifications || [
         // Mock data for demonstration
         {
@@ -98,7 +98,7 @@ const Notifications = () => {
           id: '4',
           type: 'system_update',
           title: 'System Update Available',
-          message: 'A new version of the AI text classifier is available with improved accuracy and performance.',
+          message: 'A new version of the CI/CD Pipeline Predictor is available with improved accuracy and performance.',
           timestamp: new Date(Date.now() - 1000 * 60 * 60 * 24 * 2).toISOString(),
           read: false,
           priority: 'medium'
@@ -122,7 +122,7 @@ const Notifications = () => {
 
   const fetchSettings = async () => {
     try {
-      const response = await api.get('/notifications/settings');
+      const response = await api.get('/api/notifications/settings');
       setSettings(response.data || settings);
     } catch (error) {
       console.error('Failed to fetch settings:', error);
@@ -131,7 +131,7 @@ const Notifications = () => {
 
   const updateSettings = async (newSettings: NotificationSettings) => {
     try {
-      await api.put('/notifications/settings', newSettings);
+      await api.put('/api/notifications/settings', newSettings);
       setSettings(newSettings);
     } catch (error) {
       console.error('Failed to update settings:', error);
@@ -140,7 +140,7 @@ const Notifications = () => {
 
   const markAsRead = async (id: string) => {
     try {
-      await api.put(`/notifications/${id}/read`);
+      await api.put(`/api/notifications/${id}/read`);
       setNotifications(prev => 
         prev.map(n => n.id === id ? { ...n, read: true } : n)
       );
@@ -151,7 +151,7 @@ const Notifications = () => {
 
   const markAllAsRead = async () => {
     try {
-      await api.put('/notifications/read-all');
+      await api.put('/api/notifications/read-all');
       setNotifications(prev => prev.map(n => ({ ...n, read: true })));
     } catch (error) {
       console.error('Failed to mark all as read:', error);
@@ -160,7 +160,7 @@ const Notifications = () => {
 
   const deleteNotification = async (id: string) => {
     try {
-      await api.delete(`/notifications/${id}`);
+      await api.delete(`/api/notifications/${id}`);
       setNotifications(prev => prev.filter(n => n.id !== id));
     } catch (error) {
       console.error('Failed to delete notification:', error);
@@ -205,7 +205,7 @@ const Notifications = () => {
       case 'email_sent':
         return <Mail className="h-5 w-5 text-purple-400" />;
       case 'warning':
-        return <AlertCircle className="h-5 w-5 text-yellow-400" />;
+        return <AlertCircle className="h-5 w-5 text-purple-400" />;
       default:
         return <Bell className="h-5 w-5 text-gray-400" />;
     }
@@ -214,7 +214,7 @@ const Notifications = () => {
   const getPriorityColor = (priority: string) => {
     switch (priority) {
       case 'high': return 'border-red-400/30 bg-red-400/5';
-      case 'medium': return 'border-yellow-400/30 bg-yellow-400/5';
+      case 'medium': return 'border-purple-400/30 bg-purple-400/5';
       case 'low': return 'border-gray-400/30 bg-gray-400/5';
       default: return 'border-gray-600/30';
     }
@@ -223,8 +223,8 @@ const Notifications = () => {
   const unreadCount = notifications.filter(n => !n.read).length;
 
   return (
-    <div className="min-h-screen pt-20 bg-gradient-to-br from-slate-900 via-purple-900/20 to-slate-900">
-      <div className="container mx-auto px-4 py-8">
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900 to-blue-900 pt-24 pb-12 px-4">
+      <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
           <div className="flex items-center justify-center mb-6">
@@ -239,23 +239,23 @@ const Notifications = () => {
             </div>
           </div>
           
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent leading-tight px-4">
             Notifications Center
           </h1>
-          <p className="text-xl text-gray-300 max-w-2xl mx-auto">
+          <p className="text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto px-4">
             Stay updated with your AI system's activities, training progress, and important alerts.
             {unreadCount > 0 && (
-              <span className="block mt-2 text-neon-cyan">
+              <span className="block mt-2 text-cyan-400 font-semibold">
                 You have {unreadCount} unread notification{unreadCount !== 1 ? 's' : ''}
               </span>
             )}
           </p>
         </div>
 
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-5xl mx-auto">
           {/* Controls */}
-          <Card className="glass-card mb-6">
-            <CardContent className="p-6">
+          <div className="bg-gray-800/60 backdrop-blur-xl rounded-3xl shadow-2xl p-6 mb-8 border border-gray-700/50">
+            <div className="p-6">
               <div className="flex flex-wrap gap-4 items-center justify-between">
                 <div className="flex flex-wrap gap-4 items-center">
                   <div className="flex space-x-2">
@@ -307,23 +307,24 @@ const Notifications = () => {
                   </Button>
                 </div>
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
 
           {/* Settings Panel */}
           {showSettings && (
-            <Card className="glass-card mb-6">
-              <CardHeader>
-                <CardTitle className="flex items-center space-x-2">
-                  <Settings className="h-5 w-5 text-cyan-400" />
-                  <span>Notification Settings</span>
-                </CardTitle>
-                <CardDescription>
-                  Configure how and when you receive notifications
-                </CardDescription>
-              </CardHeader>
-              
-              <CardContent className="space-y-6">
+            <Card className="glass-card mb-8">
+              <CardContent className="p-6">
+                <div className="border-b border-gray-700 pb-4 mb-6">
+                  <h3 className="text-xl font-bold text-white flex items-center">
+                    <Settings className="h-5 w-5 text-cyan-400 mr-2" />
+                    Notification Settings
+                  </h3>
+                  <p className="text-gray-400 mt-2">
+                    Configure how and when you receive notifications
+                  </p>
+                </div>
+                
+                <div className="space-y-6">
                 <div className="grid md:grid-cols-2 gap-6">
                   <div className="space-y-4">
                     <h3 className="font-semibold text-gray-300">Delivery Methods</h3>
@@ -426,6 +427,7 @@ const Notifications = () => {
                     <option value="weekly">Weekly Summary</option>
                   </select>
                 </div>
+                </div>
               </CardContent>
             </Card>
           )}
@@ -466,7 +468,7 @@ const Notifications = () => {
                               notification.priority === 'high' 
                                 ? 'bg-red-400/20 text-red-400' 
                                 : notification.priority === 'medium'
-                                  ? 'bg-yellow-400/20 text-yellow-400'
+                                  ? 'bg-purple-400/20 text-purple-400'
                                   : 'bg-gray-400/20 text-gray-400'
                             }`}>
                               {notification.priority}

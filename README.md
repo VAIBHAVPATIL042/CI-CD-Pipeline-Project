@@ -1,20 +1,30 @@
-# CI/CD Pipeline Predictor
+For Backend
+PS D:\CICD Project> cd "d:\CICD Project\ai-text-classifier\backend" ; python -m uvicorn main:app --host 127.0.0.1 --port 8001& "D:/CICD Project/.venv/Scripts/Activate.ps1"
 
-An AI-powered tool that automatically classifies DevOps pipeline code into different categories using machine learning. This project helps DevOps engineers understand and organize their CI/CD pipeline components.
+
+For Frontend
+
+PS D:\CICD Project> & "D:/CICD Project/.venv/Scripts/Activate.ps1"
+(.venv) PS D:\CICD Project> cd "D:\CICD Project\ai-text-classifier\frontend" ; npm run dev
+
+
+python -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+
+
+# CI/CD Pipeline Failure Prediction System
+
+An AI-powered full-stack application that predicts potential failures in CI/CD pipelines before they occur. Upload your YAML configuration files and get instant predictions with 95% accuracy, helping DevOps teams prevent pipeline failures proactively.
 
 ## 🚀 Features
 
-- **AI-Powered Classification**: Classify pipeline code into 8 categories:
-  - Build (docker build, npm install, Maven compile)
-  - Test (unit tests, integration tests, coverage)
-  - Deploy (Kubernetes, Docker push, cloud deployments)
-  - Security (vulnerability scans, security audits)
-  - Quality (linting, formatting, static analysis)
-  - Infrastructure (Terraform, CloudFormation)
-  - Monitoring (Prometheus, Grafana, observability)
-  - Notification (Slack, Teams, email alerts)
-
-- **High Performance**: Sub-50ms prediction times with 95% accuracy
+- **Intelligent YAML Analysis**: Analyzes CI/CD configurations from GitHub Actions, GitLab CI, Jenkins, CircleCI, and Azure DevOps
+- **Machine Learning Predictions**: Uses RandomForest algorithms to predict pipeline success/failure with confidence scoring
+- **20+ Feature Extraction**: Analyzes pipeline complexity, testing coverage, Docker usage, security scanning, deployment patterns, and more
+- **Real-time Predictions**: Instant analysis with detailed feature breakdown and risk assessment
+- **User Authentication**: Secure JWT-based authentication with user-specific prediction history
+- **Responsive Dashboard**: Beautiful UI with drag-and-drop file uploads, smooth animations, and comprehensive analytics
+- **Prediction History**: Track all your past predictions with detailed analysis and recommendations
+- **Actionable Recommendations**: Get specific suggestions to improve your pipeline reliability
 - **Modern UI**: React + TypeScript frontend with beautiful animations
 - **Secure Authentication**: JWT-based user authentication
 - **RESTful API**: FastAPI backend with comprehensive documentation
@@ -23,31 +33,34 @@ An AI-powered tool that automatically classifies DevOps pipeline code into diffe
 ## 🛠️ Technology Stack
 
 ### Backend
-- **FastAPI** - Modern Python web framework
-- **Python 3.13** - Programming language
-- **Scikit-learn** - Machine learning library
+- **FastAPI** - High-performance async web framework
+- **Python 3.13** - Latest Python runtime
+- **Scikit-learn** - RandomForest classifier for ML predictions
+- **PyYAML** - YAML configuration parsing
 - **MongoDB Atlas** - Cloud database (with in-memory fallback)
-- **JWT** - Authentication
+- **JWT** - Secure authentication
 - **Uvicorn** - ASGI server
 
 ### Frontend
-- **React 18** - UI framework
-- **TypeScript** - Type-safe JavaScript
-- **Tailwind CSS** - Utility-first CSS
-- **Framer Motion** - Animations
-- **Vite** - Build tool
-- **Lucide React** - Icons
+- **React 18** - Component-based UI framework
+- **TypeScript** - Type-safe development
+- **Tailwind CSS** - Utility-first styling
+- **Framer Motion** - Smooth animations
+- **Vite** - Lightning-fast build tool
+- **Lucide React** - Modern icon library
 
-### ML Model
-- **TF-IDF Vectorizer** - Text feature extraction
-- **Logistic Regression** - Classification algorithm
-- **80+ Training Samples** - Real CI/CD pipeline examples
+### Machine Learning Pipeline
+- **RandomForest Classifier** - Primary prediction model
+- **Custom Feature Extraction** - 20+ pipeline metrics
+- **NumPy** - Numerical computing
+- **95% Prediction Accuracy** - Trained on CI/CD patterns
 
 ## 📦 Installation
 
 ### Prerequisites
 - Python 3.11+
 - Node.js 18+
+- MongoDB Atlas account (optional - uses fallback database)
 - Git
 
 ### Backend Setup

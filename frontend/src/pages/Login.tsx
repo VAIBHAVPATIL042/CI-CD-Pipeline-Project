@@ -26,7 +26,7 @@ const Login = () => {
       await login(email, password);
       navigate('/prediction');
     } catch (err: any) {
-      setError(err.response?.data?.message || 'Login failed. Please try again.');
+      setError(err.response?.data?.detail || err.response?.data?.message || 'Login failed. Please try again.');
     } finally {
       setLoading(false);
     }

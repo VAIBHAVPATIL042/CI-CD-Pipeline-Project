@@ -8,7 +8,6 @@ from app.core.config import settings
 from app.core.database import connect_to_mongo, close_mongo_connection
 from app.api.auth import router as auth_router
 from app.api.users import router as users_router
-from app.api.ml import router as ml_router
 from app.api.notifications import router as notifications_router
 from app.api.predictions import router as predictions_router
 
@@ -37,10 +36,10 @@ app = FastAPI(
 # CORS middleware
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.ALLOWED_HOSTS,
+    allow_origins=["*"],  # Allow all origins for testing
     allow_credentials=True,
-    allow_methods=["GET", "POST", "PUT", "DELETE"],
-    allow_headers=["*"],
+    allow_methods=["*"],  # Allow all methods
+    allow_headers=["*"],  # Allow all headers
 )
 
 # Trusted host middleware - temporarily disabled for testing
@@ -50,11 +49,10 @@ app.add_middleware(
 # )
 
 # Include routers
-app.include_router(auth_router, prefix="/auth", tags=["Authentication"])
-app.include_router(users_router, prefix="/user", tags=["Users"])
-app.include_router(ml_router, prefix="/ml", tags=["Machine Learning"])
+app.include_router(auth_router, prefix="/api/auth", tags=["Authentication"])
+app.include_router(users_router, prefix="/api/user", tags=["Users"])
 app.include_router(predictions_router, prefix="/api", tags=["Predictions"])
-app.include_router(notifications_router, prefix="/notifications", tags=["Notifications"])
+app.include_router(notifications_router, prefix="/api/notifications", tags=["Notifications"])
 
 
 @app.get("/")
@@ -73,27 +71,25 @@ async def health_check():
     return {"status": "healthy", "version": "2.0.0", "service": "CI/CD Pipeline Predictor"}
 
 
-@app.get("/debug/ml")
-async def debug_ml():
-    """Debug endpoint to check ML service"""
+@app.get("/debug/cicd")
+async def debug_cicd():
+    """Debug endpoint to check CI/CD prediction service"""
     try:
-        from app.services.ml_service import ml_service
+        from app.services.cicd_prediction_service import CICDPredictionService
         import os
         
-        model_path = "ml_models/text_classifier_model.pkl"
-        metadata_path = "ml_models/model_metadata.pkl"
+        model_path = "ml_models/model.pkl"
+        prediction_service = CICDPredictionService()
         
         return {
             "model_exists": os.path.exists(model_path),
-            "metadata_exists": os.path.exists(metadata_path),
-            "model_loaded": ml_service.model is not None,
-            "metadata_loaded": ml_service.model_metadata is not None,
-            "current_dir": os.getcwd(),
-            "model_path": model_path,
-            "metadata_content": ml_service.model_metadata if ml_service.model_metadata else "None"
+            "model_loaded": prediction_service.model is not None,
+            "feature_count": len(prediction_service.feature_names) if prediction_service.feature_names else 0,
+            "model_type": prediction_service.model_metadata.get('model_type', 'Unknown') if prediction_service.model_metadata else 'Unknown',
+            "status": "ready"
         }
     except Exception as e:
-        return {"error": str(e), "type": str(type(e))}
+        return {"error": str(e), "status": "error"}
 
 
 if __name__ == "__main__":

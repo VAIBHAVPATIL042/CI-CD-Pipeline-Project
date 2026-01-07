@@ -23,6 +23,19 @@ async def get_current_user_info(current_user: User = Depends(get_current_user)):
     )
 
 
+@router.get("/profile", response_model=UserResponse)
+async def get_user_profile(current_user: User = Depends(get_current_user)):
+    """Get current user profile - alias for /me"""
+    return UserResponse(
+        id=current_user.id,
+        name=current_user.name,
+        email=current_user.email,
+        verified=current_user.verified,
+        created_at=current_user.created_at,
+        updated_at=current_user.updated_at
+    )
+
+
 @router.put("/me", response_model=UserResponse)
 async def update_current_user(
     user_update: UserUpdate,
@@ -50,6 +63,56 @@ async def update_current_user(
             )
         update_data["email"] = user_update.email
         update_data["verified"] = False  # Reset verification if email changed
+    
+    # Update user
+    result = await db.users.update_one(
+        {"_id": current_user.id},
+        {"$set": update_data}
+    )
+    
+    if result.modified_count == 0:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="No changes made"
+        )
+    
+    # Get updated user
+    updated_user = await db.users.find_one({"_id": current_user.id})
+    if not updated_user:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="User not found"
+        )
+    
+    return UserResponse(**updated_user)
+
+
+@router.put("/profile", response_model=UserResponse)
+async def update_user_profile(
+    user_update: UserUpdate,
+    current_user: User = Depends(get_current_user)
+):
+    """Update user profile - alias for /me"""
+    db = get_database()
+    
+    # Build update data
+    update_data = {"updated_at": datetime.utcnow()}
+    
+    if user_update.name is not None:
+        update_data["name"] = user_update.name
+    
+    if user_update.email is not None:
+        # Check if email is already taken by another user
+        existing_user = await db.users.find_one({
+            "email": user_update.email,
+            "_id": {"$ne": current_user.id}
+        })
+        if existing_user:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Email already registered"
+            )
+        update_data["email"] = user_update.email
     
     # Update user
     result = await db.users.update_one(

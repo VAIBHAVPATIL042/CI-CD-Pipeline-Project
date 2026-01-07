@@ -51,13 +51,21 @@ const Signup = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
+    console.log('=== SIGNUP FORM SUBMITTED ===');
+    console.log('Name:', formData.name);
+    console.log('Email:', formData.email);
+    console.log('Password valid:', isPasswordValid);
+    console.log('Passwords match:', passwordsMatch);
+    
     if (!isPasswordValid) {
       setError('Password does not meet requirements');
+      console.log('Error: Password invalid');
       return;
     }
     
     if (!passwordsMatch) {
       setError('Passwords do not match');
+      console.log('Error: Passwords dont match');
       return;
     }
 
@@ -65,10 +73,14 @@ const Signup = () => {
     setError('');
 
     try {
+      console.log('Calling signup function...');
       await signup(formData.name, formData.email, formData.password);
+      console.log('Signup successful! Navigating to prediction...');
       navigate('/prediction');
     } catch (err: any) {
-      setError(err.response?.data?.message || 'Signup failed. Please try again.');
+      console.error('Signup error:', err);
+      console.error('Error response:', err.response);
+      setError(err.response?.data?.detail || err.response?.data?.message || 'Signup failed. Please try again.');
     } finally {
       setLoading(false);
     }

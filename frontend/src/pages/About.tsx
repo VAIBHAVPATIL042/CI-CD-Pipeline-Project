@@ -31,7 +31,7 @@ const About = () => {
       icon: Zap,
       title: 'High Performance',
       description: 'Sub-50ms prediction times with 95% accuracy across all pipeline categories.',
-      color: 'text-yellow-400'
+      color: 'text-cyan-400'
     },
     {
       icon: Shield,
@@ -74,7 +74,7 @@ const About = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900/20 to-slate-900 pt-20 pb-16">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50 to-indigo-50 pt-20 pb-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Hero Section */}
         <motion.div
@@ -83,10 +83,10 @@ const About = () => {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <h1 className="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+          <h1 className="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
             About CI/CD Pipeline Predictor
           </h1>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed">
             An AI-powered tool designed for DevOps engineers to automatically classify and understand 
             CI/CD pipeline code snippets, helping streamline development workflows and improve automation.
           </p>
@@ -99,14 +99,14 @@ const About = () => {
           transition={{ delay: 0.2, duration: 0.8 }}
           className="mb-16"
         >
-          <Card className="glass-card border-white/20">
+          <Card className="bg-white shadow-xl border border-gray-200">
             <CardHeader>
-              <CardTitle className="text-3xl font-bold text-center text-cyan-400">
+              <CardTitle className="text-3xl font-bold text-center text-blue-600">
                 Our Mission
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-lg text-gray-300 text-center leading-relaxed">
+              <p className="text-lg text-gray-700 text-center leading-relaxed">
                 To empower DevOps teams with intelligent automation tools that understand and classify 
                 pipeline components, making CI/CD processes more efficient, secure, and maintainable. 
                 Our AI model helps developers quickly identify what each part of their pipeline does, 
@@ -123,7 +123,7 @@ const About = () => {
           transition={{ delay: 0.4, duration: 0.8 }}
           className="mb-16"
         >
-          <h2 className="text-3xl font-bold text-center mb-12 text-purple-400">
+          <h2 className="text-3xl font-bold text-center mb-12 text-purple-600">
             Key Features
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -134,15 +134,15 @@ const About = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 * index, duration: 0.6 }}
               >
-                <Card className="glass-card border-white/20 h-full hover:shadow-neon transition-all duration-300">
+                <Card className="bg-white shadow-lg border border-gray-200 h-full hover:shadow-xl transition-all duration-300">
                   <CardHeader>
                     <div className="flex items-center space-x-3">
-                      <feature.icon className={`h-8 w-8 ${feature.color}`} />
-                      <CardTitle className="text-xl text-white">{feature.title}</CardTitle>
+                      <feature.icon className="h-8 w-8 text-blue-600" />
+                      <CardTitle className="text-xl text-gray-800">{feature.title}</CardTitle>
                     </div>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-gray-300">{feature.description}</p>
+                    <p className="text-gray-600">{feature.description}</p>
                   </CardContent>
                 </Card>
               </motion.div>
@@ -157,7 +157,7 @@ const About = () => {
           transition={{ delay: 0.6, duration: 0.8 }}
           className="mb-16"
         >
-          <h2 className="text-3xl font-bold text-center mb-12 text-green-400">
+          <h2 className="text-3xl font-bold text-center mb-12 text-green-600">
             Pipeline Categories
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -168,44 +168,13 @@ const About = () => {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.1 * index, duration: 0.6 }}
               >
-                <Card className="glass-card border-white/20 text-center hover:border-cyan-400/50 transition-all duration-300">
+                <Card className="bg-white shadow-lg border border-gray-200 text-center hover:border-blue-400 hover:shadow-xl transition-all duration-300">
                   <CardHeader>
-                    <category.icon className="h-8 w-8 mx-auto text-cyan-400 mb-2" />
-                    <CardTitle className="text-lg text-white">{category.name}</CardTitle>
+                    <category.icon className="h-8 w-8 mx-auto text-blue-600 mb-2" />
+                    <CardTitle className="text-lg text-gray-800">{category.name}</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-sm text-gray-400">{category.description}</p>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* Tech Stack */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8, duration: 0.8 }}
-          className="mb-16"
-        >
-          <h2 className="text-3xl font-bold text-center mb-12 text-yellow-400">
-            Technology Stack
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {techStack.map((item, index) => (
-              <motion.div
-                key={item.name}
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.1 * index, duration: 0.6 }}
-              >
-                <Card className="glass-card border-white/20 hover:border-purple-400/50 transition-all duration-300">
-                  <CardContent className="pt-6">
-                    <div className="text-center">
-                      <h3 className="text-lg font-semibold text-white mb-2">{item.name}</h3>
-                      <p className="text-purple-300">{item.tech}</p>
-                    </div>
+                    <p className="text-sm text-gray-600">{category.description}</p>
                   </CardContent>
                 </Card>
               </motion.div>
@@ -217,35 +186,35 @@ const About = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1, duration: 0.8 }}
+          transition={{ delay: 0.8, duration: 0.8 }}
           className="text-center"
         >
-          <Card className="glass-card border-white/20 max-w-4xl mx-auto">
+          <Card className="bg-white shadow-xl border border-gray-200 max-w-4xl mx-auto">
             <CardHeader>
-              <CardTitle className="text-3xl font-bold text-pink-400">
-                Project Information
+              <CardTitle className="text-3xl font-bold text-purple-600">
+                Project Performance
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
                 <div>
-                  <div className="text-3xl font-bold text-cyan-400">95%</div>
-                  <div className="text-gray-400">Model Accuracy</div>
+                  <div className="text-3xl font-bold text-blue-600">95%</div>
+                  <div className="text-gray-600">Model Accuracy</div>
                 </div>
                 <div>
-                  <div className="text-3xl font-bold text-purple-400">8</div>
-                  <div className="text-gray-400">Categories</div>
+                  <div className="text-3xl font-bold text-purple-600">8</div>
+                  <div className="text-gray-600">Categories</div>
                 </div>
                 <div>
-                  <div className="text-3xl font-bold text-green-400">80+</div>
-                  <div className="text-gray-400">Training Samples</div>
+                  <div className="text-3xl font-bold text-green-600">80+</div>
+                  <div className="text-gray-600">Training Samples</div>
                 </div>
                 <div>
-                  <div className="text-3xl font-bold text-pink-400">&lt;50ms</div>
-                  <div className="text-gray-400">Response Time</div>
+                  <div className="text-3xl font-bold text-pink-600">&lt;50ms</div>
+                  <div className="text-gray-600">Response Time</div>
                 </div>
               </div>
-              <div className="mt-8 text-gray-300">
+              <div className="mt-8 text-gray-700">
                 <p className="mb-4">
                   This project was created to demonstrate the power of AI in DevOps automation. 
                   It showcases modern web development practices, machine learning integration, 

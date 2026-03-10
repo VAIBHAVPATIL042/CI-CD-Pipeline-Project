@@ -60,7 +60,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const signup = async (name: string, email: string, password: string) => {
     try {
       console.log('=== AuthContext signup called ===');
-      console.log('API Base URL:', import.meta.env.VITE_API_URL || 'http://localhost:8001');
+      console.log('API Base URL:', import.meta.env.VITE_API_URL || 'http://localhost:8000');
       console.log('Signup URL:', '/api/auth/signup');
       console.log('Data:', { name, email, password: '***' });
       

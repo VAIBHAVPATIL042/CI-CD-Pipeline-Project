@@ -1,11 +1,11 @@
 For Backend
-PS D:\CICD Project> cd "d:\CICD Project\ai-text-classifier\backend" ; python -m uvicorn main:app --host 127.0.0.1 --port 8001& "D:/CICD Project/.venv/Scripts/Activate.ps1"
+PS D:\CICD Project> cd "d:\CICD Project\cicd-pipeline-predictor\backend" ; uvicorn main:app --reload --host 127.0.0.1 --port 8000 & "D:/CICD Project/.venv/Scripts/Activate.ps1"
 
 
 For Frontend
 
 PS D:\CICD Project> & "D:/CICD Project/.venv/Scripts/Activate.ps1"
-(.venv) PS D:\CICD Project> cd "D:\CICD Project\ai-text-classifier\frontend" ; npm run dev
+(.venv) PS D:\CICD Project> cd "D:\CICD Project\cicd-pipeline-predictor\frontend" ; npm run dev
 
 
 python -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload

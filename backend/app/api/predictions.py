@@ -54,7 +54,7 @@ async def predict_yaml_file(
         prediction_result = prediction_service.predict_pipeline_success(yaml_text)
         
         # Get database
-        db = await get_database()
+        db = get_database()
         
         # Store prediction in database
         prediction_doc = {
@@ -74,6 +74,30 @@ async def predict_yaml_file(
         prediction_id = str(result.inserted_id)
         
         logger.info(f"Prediction stored with ID: {prediction_id}")
+        
+        # Update user statistics
+        update_stats = {
+            "$inc": {
+                "total_predictions": 1,
+                "total_api_calls": 1
+            },
+            "$set": {
+                "last_prediction": datetime.utcnow()
+            }
+        }
+        
+        # Increment success or failure count based on prediction status
+        if prediction_result["status"] == "Success":
+            update_stats["$inc"]["successful_predictions"] = 1
+        else:
+            update_stats["$inc"]["failed_predictions"] = 1
+        
+        await db.users.update_one(
+            {"_id": current_user.id},
+            update_stats
+        )
+        
+        logger.info(f"Updated user statistics for user: {current_user.email}")
         
         # If prediction is failure, send notification email and create notification
         if prediction_result["status"] == "Failure":
@@ -131,7 +155,7 @@ async def get_prediction_history(
     Get prediction history for the current user
     """
     try:
-        db = await get_database()
+        db = get_database()
         
         # Query predictions for current user
         cursor = db.predictions.find(
@@ -170,7 +194,7 @@ async def get_prediction_details(
     Get detailed information about a specific prediction
     """
     try:
-        db = await get_database()
+        db = get_database()
         
         # Find prediction by ID and user
         prediction = await db.predictions.find_one({
@@ -224,7 +248,7 @@ async def send_failure_notification(
 ):
     """Send email notification for failure prediction"""
     try:
-        subject = "🚨 CI/CD Pipeline Failure Predicted"
+        subject = " CI/CD Pipeline Failure Predicted"
         
         features_text = "\n".join([
             f"• {feature['name']}: {feature['value']} ({feature['impact']} impact)"

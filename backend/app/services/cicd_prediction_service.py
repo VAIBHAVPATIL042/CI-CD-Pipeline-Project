@@ -72,14 +72,40 @@ class CICDPredictionService:
             Dictionary with prediction results
         """
         try:
-            # Use the YAML content directly for TF-IDF transformation
-            # The trained model expects text input for TF-IDF
+            # Extract manual features first
+            features = self.feature_extractor.extract_features(yaml_content)
+            
+            # Use the YAML content for TF-IDF transformation
             if self.tfidf:
-                text_features = self.tfidf.transform([yaml_content])
-                feature_array = text_features
+                # TF-IDF produces 500 features
+                tfidf_features = self.tfidf.transform([yaml_content]).toarray()
+                
+                # Manually extracted features (select specific 16 features to match training)
+                manual_features = np.array([[
+                    features.has_docker,
+                    features.has_testing,
+                    features.has_deployment,
+                    features.num_stages,
+                    features.num_jobs,
+                    features.has_caching,
+                    features.has_artifacts,
+                    features.has_dependencies,
+                    features.has_environment_vars,
+                    features.has_secrets,
+                    features.has_notifications,
+                    features.has_manual_approval,
+                    features.pipeline_complexity,
+                    features.has_parallel_jobs,
+                    features.has_conditional_steps,
+                    features.total_steps
+                ]])
+                
+                # Combine: 500 TF-IDF + 16 manual = 516 features total
+                feature_array = np.hstack([tfidf_features, manual_features])
+                
+                logger.info(f"Features shape - TF-IDF: {tfidf_features.shape}, Manual: {manual_features.shape}, Combined: {feature_array.shape}")
             else:
-                # Fallback: extract features from YAML structure
-                features = self.feature_extractor.extract_features(yaml_content)
+                # Fallback: use only extracted features
                 feature_array = features.to_array()
             
             # Make prediction
@@ -103,8 +129,7 @@ class CICDPredictionService:
             # Determine status
             status = "Success" if prediction == 1 else "Failure"
             
-            # Extract features for display (even if not used for prediction)
-            features = self.feature_extractor.extract_features(yaml_content)
+            # Get important features for display
             important_features = self.feature_extractor.get_important_features(features)
             
             # Get YAML preview (first 500 chars)

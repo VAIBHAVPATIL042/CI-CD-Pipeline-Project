@@ -44,6 +44,11 @@ class UserLogin(BaseModel):
 class UserUpdate(BaseModel):
     name: Optional[str] = Field(None, min_length=2, max_length=100)
     email: Optional[EmailStr] = None
+    job_title: Optional[str] = Field(None, max_length=100)
+    company: Optional[str] = Field(None, max_length=100)
+    bio: Optional[str] = Field(None, max_length=500)
+    github_username: Optional[str] = Field(None, max_length=100)
+    linkedin_url: Optional[str] = Field(None, max_length=200)
 
 
 class UserResponse(MongoBaseModel):
@@ -52,6 +57,17 @@ class UserResponse(MongoBaseModel):
     verified: bool = False
     created_at: datetime
     updated_at: datetime
+    job_title: Optional[str] = None
+    company: Optional[str] = None
+    bio: Optional[str] = None
+    github_username: Optional[str] = None
+    linkedin_url: Optional[str] = None
+    total_predictions: int = 0
+    successful_predictions: int = 0
+    failed_predictions: int = 0
+    last_prediction: Optional[datetime] = None
+    api_calls_today: int = 0
+    total_api_calls: int = 0
 
 
 class User(MongoBaseModel):
@@ -61,11 +77,17 @@ class User(MongoBaseModel):
     verified: bool = False
     created_at: datetime = Field(default_factory=datetime.utcnow)
     updated_at: datetime = Field(default_factory=datetime.utcnow)
-    
-    @property
-    def id(self) -> str:
-        """Get string representation of user ID"""
-        return str(self.id) if hasattr(self, 'id') and self.id else "unknown"
+    job_title: Optional[str] = None
+    company: Optional[str] = None
+    bio: Optional[str] = None
+    github_username: Optional[str] = None
+    linkedin_url: Optional[str] = None
+    total_predictions: int = 0
+    successful_predictions: int = 0
+    failed_predictions: int = 0
+    last_prediction: Optional[datetime] = None
+    api_calls_today: int = 0
+    total_api_calls: int = 0
 
 
 # Prediction Models

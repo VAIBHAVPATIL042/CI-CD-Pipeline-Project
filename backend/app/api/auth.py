@@ -37,7 +37,7 @@ async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(s
             headers={"WWW-Authenticate": "Bearer"},
         )
     
-    db = await get_database()
+    db = get_database()
     
     user = await db.users.find_one({"email": email})
     
@@ -154,32 +154,51 @@ async def login(
     background_tasks: BackgroundTasks
 ):
     """Login user"""
+    print(f"\n{'='*50}")
+    print(f"LOGIN REQUEST RECEIVED")
+    print(f"{'='*50}")
+    print(f"Email: {user_credentials.email}")
+    print(f"Password length: {len(user_credentials.password)}")
+    print(f"{'='*50}\n")
+    
     try:
         db = get_database()
+        print(f"Database type: {type(db)}")
         
         # Find user
+        print(f"Searching for user: {user_credentials.email}")
         user = await db.users.find_one({"email": user_credentials.email})
+        
         if not user:
+            print(f" User not found: {user_credentials.email}")
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED,
                 detail="Incorrect email or password"
             )
         
+        print(f" User found: {user_credentials.email}")
+        
         # Verify password
+        print(f"Verifying password...")
         if not verify_password(user_credentials.password, user["password_hash"]):
+            print(f" Password verification failed")
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED,
                 detail="Incorrect email or password"
             )
+        
+        print(f" Password verified successfully")
             
     except HTTPException:
         # Re-raise HTTP exceptions (like auth failures)
         raise
     except Exception as e:
         # Log database errors for debugging
-        import logging
-        logger = logging.getLogger(__name__)
-        logger.error(f"Login error: {str(e)}")
+        print(f"\n!!! LOGIN ERROR !!!")
+        print(f"Error type: {type(e).__name__}")
+        print(f"Error message: {str(e)}")
+        import traceback
+        print(f"Traceback: {traceback.format_exc()}")
         
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -209,6 +228,9 @@ async def login(
         notification_type="info"
     )
     
+    print(f" Login successful for: {user['email']}")
+    print(f"{'='*50}\n")
+    
     return {
         "token": access_token,
         "token_type": "bearer",
@@ -232,7 +254,7 @@ async def verify_email(
     # 1. Check the verification code against a stored code
     # 2. Update the user's verified status
     
-    db = await get_database()
+    db = get_database()
     
     # For now, just mark as verified (you should implement proper email verification)
     await db.users.update_one(

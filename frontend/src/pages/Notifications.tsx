@@ -78,8 +78,8 @@ const Notifications = () => {
         {
           id: '2',
           type: 'prediction_ready',
-          title: 'Prediction Analysis Ready',
-          message: 'Your batch prediction job for 150 text samples has been completed.',
+          title: 'Pipeline Prediction Completed',
+          message: 'Your batch prediction job for 150 CI/CD pipeline files has been completed successfully.',
           timestamp: new Date(Date.now() - 1000 * 60 * 60 * 2).toISOString(),
           read: true,
           priority: 'medium',
@@ -228,25 +228,27 @@ const Notifications = () => {
         {/* Header */}
         <div className="text-center mb-12">
           <div className="flex items-center justify-center mb-6">
-            <div className="relative">
-              <Bell className="h-16 w-16 text-cyan-400 animate-pulse" />
-              {unreadCount > 0 && (
-                <div className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-6 w-6 flex items-center justify-center animate-bounce">
-                  {unreadCount}
-                </div>
-              )}
-              <div className="absolute inset-0 bg-cyan-400/20 blur-xl rounded-full"></div>
+            <div className="relative group">
+              <div className="absolute inset-0 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 blur-2xl opacity-50 group-hover:opacity-75 transition-opacity duration-300 animate-pulse"></div>
+              <div className="relative bg-gradient-to-br from-gray-800 to-gray-900 p-6 rounded-3xl border border-cyan-400/30 shadow-2xl">
+                <Bell className="h-16 w-16 text-cyan-400 animate-bounce" />
+                {unreadCount > 0 && (
+                  <div className="absolute -top-3 -right-3 bg-gradient-to-r from-red-500 to-pink-500 text-white text-sm font-bold rounded-full h-8 w-8 flex items-center justify-center animate-bounce shadow-lg border-2 border-gray-900">
+                    {unreadCount}
+                  </div>
+                )}
+              </div>
             </div>
           </div>
           
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent leading-tight px-4">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent leading-tight px-4 animate-gradient">
             Notifications Center
           </h1>
           <p className="text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto px-4">
             Stay updated with your AI system's activities, training progress, and important alerts.
             {unreadCount > 0 && (
-              <span className="block mt-2 text-cyan-400 font-semibold">
-                You have {unreadCount} unread notification{unreadCount !== 1 ? 's' : ''}
+              <span className="block mt-4 text-transparent bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text font-bold text-xl animate-pulse">
+                ✨ You have {unreadCount} unread notification{unreadCount !== 1 ? 's' : ''}
               </span>
             )}
           </p>
@@ -254,58 +256,74 @@ const Notifications = () => {
 
         <div className="max-w-5xl mx-auto">
           {/* Controls */}
-          <div className="bg-gray-800/60 backdrop-blur-xl rounded-3xl shadow-2xl p-6 mb-8 border border-gray-700/50">
-            <div className="p-6">
-              <div className="flex flex-wrap gap-4 items-center justify-between">
-                <div className="flex flex-wrap gap-4 items-center">
-                  <div className="flex space-x-2">
-                    <Button
-                      onClick={() => setFilter('all')}
-                      variant={filter === 'all' ? 'neon' : 'ghost'}
-                      size="sm"
-                    >
-                      All ({notifications.length})
-                    </Button>
-                    <Button
-                      onClick={() => setFilter('unread')}
-                      variant={filter === 'unread' ? 'neon' : 'ghost'}
-                      size="sm"
-                    >
-                      Unread ({unreadCount})
-                    </Button>
-                    <Button
-                      onClick={() => setFilter('important')}
-                      variant={filter === 'important' ? 'neon' : 'ghost'}
-                      size="sm"
-                    >
-                      Important ({notifications.filter(n => n.priority === 'high').length})
-                    </Button>
-                  </div>
-                </div>
-                
-                <div className="flex space-x-2">
+          <div className="bg-gradient-to-br from-gray-800/80 to-gray-900/80 backdrop-blur-xl rounded-3xl shadow-2xl p-8 mb-8 border border-cyan-400/20 hover:border-cyan-400/40 transition-all duration-300">
+            <div className="flex flex-wrap gap-4 items-center justify-between">
+              <div className="flex flex-wrap gap-3 items-center">
+                <Button
+                  onClick={() => setFilter('all')}
+                  variant={filter === 'all' ? 'neon' : 'ghost'}
+                  size="sm"
+                  className={`transition-all duration-300 ${
+                    filter === 'all' 
+                      ? 'bg-gradient-to-r from-cyan-500 to-blue-500 text-white shadow-lg shadow-cyan-500/50' 
+                      : 'hover:bg-gray-700/50'
+                  }`}
+                >
+                  <span className="font-semibold">All</span>
+                  <span className="ml-2 px-2 py-0.5 bg-white/20 rounded-full text-xs">{notifications.length}</span>
+                </Button>
+                <Button
+                  onClick={() => setFilter('unread')}
+                  variant={filter === 'unread' ? 'neon' : 'ghost'}
+                  size="sm"
+                  className={`transition-all duration-300 ${
+                    filter === 'unread' 
+                      ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-lg shadow-purple-500/50' 
+                      : 'hover:bg-gray-700/50'
+                  }`}
+                >
+                  <span className="font-semibold">Unread</span>
                   {unreadCount > 0 && (
-                    <Button
-                      onClick={markAllAsRead}
-                      variant="outline"
-                      size="sm"
-                      className="flex items-center space-x-2"
-                    >
-                      <Check className="h-4 w-4" />
-                      <span>Mark All Read</span>
-                    </Button>
+                    <span className="ml-2 px-2 py-0.5 bg-red-500 rounded-full text-xs animate-pulse">{unreadCount}</span>
                   )}
-                  
+                </Button>
+                <Button
+                  onClick={() => setFilter('important')}
+                  variant={filter === 'important' ? 'neon' : 'ghost'}
+                  size="sm"
+                  className={`transition-all duration-300 ${
+                    filter === 'important' 
+                      ? 'bg-gradient-to-r from-orange-500 to-red-500 text-white shadow-lg shadow-orange-500/50' 
+                      : 'hover:bg-gray-700/50'
+                  }`}
+                >
+                  <span className="font-semibold">Important</span>
+                  <span className="ml-2 px-2 py-0.5 bg-white/20 rounded-full text-xs">{notifications.filter(n => n.priority === 'high').length}</span>
+                </Button>
+              </div>
+              
+              <div className="flex space-x-3">
+                {unreadCount > 0 && (
                   <Button
-                    onClick={() => setShowSettings(!showSettings)}
+                    onClick={markAllAsRead}
                     variant="outline"
                     size="sm"
-                    className="flex items-center space-x-2"
+                    className="flex items-center space-x-2 bg-gradient-to-r from-green-600 to-emerald-600 border-0 text-white hover:from-green-500 hover:to-emerald-500 shadow-lg hover:shadow-green-500/50 transition-all duration-300"
                   >
-                    <Settings className="h-4 w-4" />
-                    <span>Settings</span>
+                    <Check className="h-4 w-4" />
+                    <span className="font-semibold">Mark All Read</span>
                   </Button>
-                </div>
+                )}
+                
+                <Button
+                  onClick={() => setShowSettings(!showSettings)}
+                  variant="outline"
+                  size="sm"
+                  className="flex items-center space-x-2 bg-gray-700/50 border border-gray-600 hover:bg-gray-600/50 hover:border-cyan-400/50 transition-all duration-300"
+                >
+                  <Settings className="h-4 w-4" />
+                  <span className="font-semibold">Settings</span>
+                </Button>
               </div>
             </div>
           </div>
@@ -441,112 +459,141 @@ const Notifications = () => {
               </CardContent>
             </Card>
           ) : filteredNotifications.length > 0 ? (
-            <div className="space-y-4">
-              {filteredNotifications.map((notification) => (
-                <Card 
-                  key={notification.id} 
-                  className={`glass-card-hover cursor-pointer transition-all duration-300 ${getPriorityColor(notification.priority)} ${
-                    !notification.read ? 'border-l-4 border-l-cyan-400' : ''
-                  }`}
+            <div className="space-y-5">
+              {filteredNotifications.map((notification, index) => (
+                <div
+                  key={notification.id}
+                  className="transform transition-all duration-500 hover:scale-[1.02]"
+                  style={{ animationDelay: `${index * 50}ms` }}
                 >
-                  <CardContent className="p-6">
-                    <div className="flex items-start justify-between">
-                      <div className="flex items-start space-x-4 flex-1 min-w-0">
-                        <div className="flex-shrink-0 mt-1">
-                          {getNotificationIcon(notification.type)}
+                  <Card 
+                    className={`relative group overflow-hidden bg-gradient-to-br from-gray-800/90 to-gray-900/90 backdrop-blur-xl border transition-all duration-300 hover:shadow-2xl ${
+                      notification.priority === 'high'
+                        ? 'border-red-500/40 hover:border-red-400/60 hover:shadow-red-500/20'
+                        : notification.priority === 'medium'
+                          ? 'border-purple-500/40 hover:border-purple-400/60 hover:shadow-purple-500/20'
+                          : 'border-gray-700/40 hover:border-gray-600/60'
+                    } ${
+                      !notification.read ? 'border-l-4 border-l-cyan-400' : ''
+                    }`}
+                  >
+                    {/* Gradient overlay for unread */}
+                    {!notification.read && (
+                      <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/5 to-transparent pointer-events-none"></div>
+                    )}
+                    
+                    <CardContent className="p-6 relative z-10">
+                      <div className="flex items-start justify-between">
+                        <div className="flex items-start space-x-4 flex-1 min-w-0">
+                          <div className="flex-shrink-0 mt-1 p-3 rounded-xl bg-gray-700/50 group-hover:bg-gray-700 transition-colors duration-300">
+                            {getNotificationIcon(notification.type)}
+                          </div>
+                          
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center flex-wrap gap-2 mb-2">
+                              <h3 className={`font-bold text-lg ${!notification.read ? 'text-white' : 'text-gray-300'}`}>
+                                {notification.title}
+                              </h3>
+                              {!notification.read && (
+                                <div className="flex items-center space-x-1">
+                                  <div className="w-2 h-2 bg-cyan-400 rounded-full animate-pulse"></div>
+                                  <span className="text-xs text-cyan-400 font-semibold">NEW</span>
+                                </div>
+                              )}
+                              <span className={`text-xs px-3 py-1 rounded-full font-semibold uppercase tracking-wide ${
+                                notification.priority === 'high' 
+                                  ? 'bg-gradient-to-r from-red-500 to-orange-500 text-white shadow-lg shadow-red-500/30' 
+                                  : notification.priority === 'medium'
+                                    ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-lg shadow-purple-500/30'
+                                    : 'bg-gray-600/50 text-gray-300'
+                              }`}>
+                                {notification.priority}
+                              </span>
+                            </div>
+                            
+                            <p className="text-gray-300 text-base leading-relaxed mb-4">
+                              {notification.message}
+                            </p>
+                            
+                            <div className="flex items-center flex-wrap gap-4 text-sm">
+                              <span className="flex items-center space-x-2 text-gray-400 bg-gray-700/30 px-3 py-1.5 rounded-lg">
+                                <Clock className="h-4 w-4 text-cyan-400" />
+                                <span className="font-medium">{formatDate(notification.timestamp)}</span>
+                              </span>
+                              
+                              {notification.metadata && (
+                                <div className="flex flex-wrap gap-2">
+                                  {notification.metadata.accuracy && (
+                                    <span className="flex items-center space-x-1 bg-green-500/10 text-green-400 px-3 py-1.5 rounded-lg font-semibold border border-green-500/20">
+                                      <CheckCircle className="h-3 w-3" />
+                                      <span>Accuracy: {(notification.metadata.accuracy * 100).toFixed(1)}%</span>
+                                    </span>
+                                  )}
+                                  {notification.metadata.samples && (
+                                    <span className="flex items-center space-x-1 bg-cyan-500/10 text-cyan-400 px-3 py-1.5 rounded-lg font-semibold border border-cyan-500/20">
+                                      <Brain className="h-3 w-3" />
+                                      <span>Samples: {notification.metadata.samples}</span>
+                                    </span>
+                                  )}
+                                  {notification.metadata.duration && (
+                                    <span className="flex items-center space-x-1 bg-purple-500/10 text-purple-400 px-3 py-1.5 rounded-lg font-semibold border border-purple-500/20">
+                                      <Zap className="h-3 w-3" />
+                                      <span>Duration: {Math.floor(notification.metadata.duration / 60)}m {notification.metadata.duration % 60}s</span>
+                                    </span>
+                                  )}
+                                </div>
+                              )}
+                            </div>
+                          </div>
                         </div>
                         
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center space-x-2 mb-2">
-                            <h3 className={`font-semibold ${!notification.read ? 'text-white' : 'text-gray-300'}`}>
-                              {notification.title}
-                            </h3>
-                            {!notification.read && (
-                              <div className="w-2 h-2 bg-cyan-400 rounded-full animate-pulse"></div>
-                            )}
-                            <span className={`text-xs px-2 py-1 rounded-full ${
-                              notification.priority === 'high' 
-                                ? 'bg-red-400/20 text-red-400' 
-                                : notification.priority === 'medium'
-                                  ? 'bg-purple-400/20 text-purple-400'
-                                  : 'bg-gray-400/20 text-gray-400'
-                            }`}>
-                              {notification.priority}
-                            </span>
-                          </div>
+                        <div className="flex items-center space-x-2 ml-4">
+                          {!notification.read && (
+                            <Button
+                              onClick={() => markAsRead(notification.id)}
+                              variant="ghost"
+                              size="sm"
+                              className="text-gray-400 hover:text-cyan-400 hover:bg-cyan-400/10 transition-all duration-300 p-2 rounded-lg"
+                              title="Mark as read"
+                            >
+                              <Eye className="h-5 w-5" />
+                            </Button>
+                          )}
                           
-                          <p className="text-gray-300 mb-3">
-                            {notification.message}
-                          </p>
-                          
-                          <div className="flex items-center space-x-4 text-sm text-gray-400">
-                            <span className="flex items-center space-x-1">
-                              <Clock className="h-3 w-3" />
-                              <span>{formatDate(notification.timestamp)}</span>
-                            </span>
-                            
-                            {notification.metadata && (
-                              <div className="flex space-x-2">
-                                {notification.metadata.accuracy && (
-                                  <span className="text-green-400">
-                                    Accuracy: {(notification.metadata.accuracy * 100).toFixed(1)}%
-                                  </span>
-                                )}
-                                {notification.metadata.samples && (
-                                  <span className="text-cyan-400">
-                                    Samples: {notification.metadata.samples}
-                                  </span>
-                                )}
-                                {notification.metadata.duration && (
-                                  <span className="text-purple-400">
-                                    Duration: {Math.floor(notification.metadata.duration / 60)}m {notification.metadata.duration % 60}s
-                                  </span>
-                                )}
-                              </div>
-                            )}
-                          </div>
-                        </div>
-                      </div>
-                      
-                      <div className="flex items-center space-x-2 ml-4">
-                        {!notification.read && (
                           <Button
-                            onClick={() => markAsRead(notification.id)}
+                            onClick={() => deleteNotification(notification.id)}
                             variant="ghost"
                             size="sm"
-                            className="text-gray-400 hover:text-cyan-400"
+                            className="text-gray-400 hover:text-red-400 hover:bg-red-400/10 transition-all duration-300 p-2 rounded-lg"
+                            title="Delete notification"
                           >
-                            <Eye className="h-4 w-4" />
+                            <Trash2 className="h-5 w-5" />
                           </Button>
-                        )}
-                        
-                        <Button
-                          onClick={() => deleteNotification(notification.id)}
-                          variant="ghost"
-                          size="sm"
-                          className="text-gray-400 hover:text-red-400"
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </Button>
+                        </div>
                       </div>
-                    </div>
-                  </CardContent>
-                </Card>
+                    </CardContent>
+                  </Card>
+                </div>
               ))}
             </div>
           ) : (
-            <Card className="glass-card">
-              <CardContent className="p-8 text-center">
-                <Bell className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-                <h3 className="text-lg font-semibold text-gray-300 mb-2">
+            <Card className="bg-gradient-to-br from-gray-800/80 to-gray-900/80 backdrop-blur-xl border border-gray-700/50 hover:border-cyan-400/30 transition-all duration-300">
+              <CardContent className="p-12 text-center">
+                <div className="relative inline-block mb-6">
+                  <div className="absolute inset-0 bg-cyan-400/20 blur-2xl rounded-full"></div>
+                  <div className="relative bg-gray-700/50 p-6 rounded-full">
+                    <Bell className="h-16 w-16 text-gray-400" />
+                  </div>
+                </div>
+                <h3 className="text-2xl font-bold text-white mb-3">
                   No notifications found
                 </h3>
-                <p className="text-gray-400">
+                <p className="text-gray-400 text-lg">
                   {filter === 'unread' 
-                    ? "All notifications have been read" 
+                    ? "🎉 All notifications have been read" 
                     : filter === 'important'
-                      ? "No important notifications"
-                      : "You don't have any notifications yet"
+                      ? "✨ No important notifications"
+                      : "📭 You don't have any notifications yet"
                   }
                 </p>
               </CardContent>

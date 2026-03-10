@@ -108,13 +108,13 @@ EMAIL_FROM=your-email@gmail.com
 
 1. **Start Backend:**
 ```bash
-cd "d:\CICD Project\ai-text-classifier\backend"
+cd "d:\CICD Project\cicd-pipeline-predictor\backend"
 python -m uvicorn main:app --reload --port 8001
 ```
 
 2. **Start Frontend:**
 ```bash
-cd "d:\CICD Project\ai-text-classifier\frontend"
+cd "d:\CICD Project\cicd-pipeline-predictor\frontend"
 npm run dev
 ```
 

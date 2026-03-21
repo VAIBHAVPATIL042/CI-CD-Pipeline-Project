@@ -31,11 +31,11 @@ class CICDPredictionService:
         """Load the pre-trained CI/CD failure prediction model"""
         try:
             # Load the trained CI/CD model using joblib
-            model_path = os.path.join("ml_models", "cicd_failure_predictor.pkl")
+            model_path = os.path.join("ml_models", "cicd_failure_prediction_model.pkl")
             
             if not os.path.exists(model_path):
                 logger.error(f"Trained CI/CD model not found at {model_path}")
-                raise FileNotFoundError(f"CI/CD trained model not found. Please ensure cicd_failure_predictor.pkl exists in ml_models/")
+                raise FileNotFoundError(f"CI/CD trained model not found. Please ensure cicd_failure_prediction_model.pkl exists in ml_models/")
                 
             # Load model with joblib (trained model format)
             model_data = joblib.load(model_path)
